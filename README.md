@@ -76,4 +76,4 @@ Run this command when a clean state is required before restarting the backend se
 For a detailed analysis of the system architecture, performance trade-offs, and rendering pipelines, please refer to [PROJECT_DETAILS.md](./PROJECT_DETAILS.md).
 
 ---
-*Developed by Adarsh Aravind and Aswin c*
+*Developed by *
