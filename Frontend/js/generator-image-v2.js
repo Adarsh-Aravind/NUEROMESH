@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         colorControls.style.display = 'none';
 
-        loadingText.innerText = "Synthesizing 3D Geometry (Shap-E)... This may take up to 20 seconds.";
+        loadingText.innerText = "Synthesizing 3D geometry (Hunyuan3D)... this can take up to a minute.";
         if (window.showToast) window.showToast("Initiating image-to-3D neural extraction...", "info");
 
         try {

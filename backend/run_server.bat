@@ -1,5 +1,5 @@
 @echo off
-echo Starting VibeCode AI Backend Server (Enforced Python 3.10)
+echo Starting NeuroMesh AI Backend Server (Enforced Python 3.10)
 echo ========================================================
 
 if not exist venv310 (

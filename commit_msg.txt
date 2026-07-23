@@ -1,0 +1,11 @@
+Refactor: Migrate from Next.js to Vanilla JS and integrate Hunyuan3D
+
+Major architectural overhaul replacing the complex Next.js/React frontend with a lightweight, fully static Vanilla HTML/JS/Three.js frontend. Backend upgraded to support Tencent's Hunyuan3D for high-quality image-to-3D generation.
+
+Key changes:
+- Frontend: Removed Next.js stack (src/, package.json, etc.). Updated Frontend/ folder with static HTML and vanilla JS logic (generator-image.js, generator-text.js).
+- Backend: Updated server.py to integrate Hunyuan3D and SDXL-Turbo. Added FastAPI routes for generation and model health checks.
+- Documentation: Completely revamped README.md, INSTALL.md, PROJECT_DETAILS.md, and TEAM_GUIDE.md to reflect the new static frontend and Hunyuan3D installation process. Added HUNYUAN3D_SETUP.md for specific 3D engine setup instructions.
+- Cleanup: Removed temporary backup files (backup.zip, server_backup.py, .git_backup).
+
+The new stack is fully local, requires no Node.js for the frontend, and runs state-of-the-art models on a single GPU.

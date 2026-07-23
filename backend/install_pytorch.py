@@ -116,7 +116,8 @@ if __name__ == "__main__":
     result = subprocess.run(cmd)
     if result.returncode == 0:
         print("\nPyTorch installed successfully!")
-        print("Please remember to change 'device = torch.device(\"cpu\")' to 'device = torch.device(\"cuda\")' in server.py!")
+        print("server.py auto-detects CUDA — no manual device edit needed.")
+        print("Next: install the Hunyuan3D engine (see HUNYUAN3D_SETUP.md).")
     else:
         print("\nInstallation failed. Please check the logs.")
         sys.exit(1)

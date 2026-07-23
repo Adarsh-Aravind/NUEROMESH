@@ -1,79 +1,93 @@
-# NUEROMESH
+# NeuroMesh
 
-![Project Banner](https://img.shields.io/badge/Status-Complete-green) ![Tech](https://img.shields.io/badge/Tech-Next.js%20%7C%20Three.js%20%7C%20Python%20%7C%20PyTorch-blue)
+![Status](https://img.shields.io/badge/Status-Active-green) ![Tech](https://img.shields.io/badge/Tech-Three.js%20%7C%20FastAPI%20%7C%20PyTorch%20%7C%20Hunyuan3D-blue)
 
-An AI-powered web application that generates 3D models and textures from text prompts or video inputs. It integrates generative AI models (OpenAI Shap-E and Stable Diffusion) directly into a browser-based interface for real-time interaction and editing.
+An AI-powered web application that generates 3D models and textures from text prompts, images, or video. It runs generative AI models entirely on local GPU hardware and renders the results in a browser-based WebGL viewer for real-time inspection and material editing.
+
+> **Note:** the repository folder is named `Nueromesh` (a historical typo); the project itself is **NeuroMesh**.
 
 ## Key Features
 
-*   **Text-to-3D Integration**: Rapidly generate a 3D mesh from descriptive text prompts (e.g., "A golden trophy").
-*   **Video-to-3D Extraction**: Upload a video file to autonomously extract an object and convert it into a 3D model.
-*   **AI-Driven Texturing**: Apply realistic PBR (Physically Based Rendering) materials to any model using a Text-to-Texture Stable Diffusion pipeline.
-*   **Real-Time Material Editor**: Adjust physical material properties such as Roughness and Metalness instantly within the WebGL 3D viewer.
-*   **Local GPU Execution**: Designed to run entirely on local consumer hardware, eliminating cloud API dependencies and latency.
+*   **Text-to-3D**: Generate a 3D mesh from a text prompt. The prompt is first rendered to a reference image (SDXL-Turbo), which is then reconstructed into geometry.
+*   **Image-to-3D**: Upload a photo of an object and reconstruct it into a textured 3D mesh.
+*   **Video-to-3D**: Upload a short clip; the backend samples frames, automatically selects the **sharpest** one, and reconstructs it into 3D.
+*   **AI Texture Generation**: Generate seamless texture images from a text prompt (SDXL-Turbo) to apply to a model.
+*   **Real-Time Material Editor**: Adjust color, roughness, and metalness live in the WebGL viewer, with image-based lighting for a studio finish.
+*   **Fully Local**: No cloud APIs. All models are free/open and run on-device.
+
+## Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, vanilla JavaScript (ES modules) |
+| **3D Rendering** | Three.js (loaded via CDN import maps) |
+| **Backend API** | FastAPI + Uvicorn (Python) |
+| **3D Generation** | Tencent **Hunyuan3D** (image-to-3D) |
+| **Texture / Text→Image** | **SDXL-Turbo** (Stable Diffusion XL Turbo) |
+| **Background Removal** | BiRefNet (via `rembg`) |
+| **Video Frame Extraction** | OpenCV (sharpest-frame selection) |
+| **Compute** | PyTorch + CUDA |
+
+> The frontend is fully static — it needs **no Node.js or npm**. Three.js is pulled from a CDN via `<script type="importmap">`, and a small Python static server hosts the pages.
 
 ## Quick Start
 
 ### Prerequisites
-*   **NVIDIA GPU** (RTX 3060 or higher recommended, optimized for RTX 5070).
-*   **Python 3.10+** & **Node.js 18+**.
+*   **NVIDIA GPU** with ~12 GB VRAM recommended (developed on an RTX 5070, Blackwell).
+*   **Python 3.10** (required for the AI dependencies).
+*   Latest NVIDIA drivers.
 
-### Installation
-> **Detailed Instructions**: See [INSTALL.md](./INSTALL.md) for step-by-step setup.
+> **Full setup:** see [INSTALL.md](./INSTALL.md), and [HUNYUAN3D_SETUP.md](./HUNYUAN3D_SETUP.md) for the one-time 3D-engine install.
 
-1.  **Backend (Python)**
-    ```bash
-    cd backend
-    
-    # Option 1: Automated Setup (for Windows / RTX GPUs)
-    setup_gpu_overnight.bat
-    
-    # Option 2: Manual Setup
-    # python -m venv venv310
-    # .\venv310\Scripts\activate
-    # pip install -r requirements.txt
-    # (See INSTALL.md for PyTorch Nightly command)
-    
-    .\venv310\Scripts\activate
-    python server.py
-    ```
+### 1. Backend (Python + AI)
+```bash
+cd backend
 
-2.  **Frontend (Web Portal)**
-    ```bash
-    cd Frontend
-    
-    # Run the dedicated cache-busting web server
-    run_frontend.bat
-    ```
+# Automated: creates venv310, installs deps + PyTorch nightly (CUDA 12.8)
+setup_gpu_overnight.bat
 
-3.  **Open App**: Go to [http://localhost:3000](http://localhost:3000)
+# Then install the Hunyuan3D engine (see HUNYUAN3D_SETUP.md)
+
+.\venv310\Scripts\activate
+python server.py
+```
+
+### 2. Frontend (Web Portal)
+```bash
+cd Frontend
+run_frontend.bat
+```
+
+### 3. Open the app
+Go to [http://localhost:3000](http://localhost:3000).
+
+## Configuration
+
+The backend reads a few environment variables (all optional — sensible defaults in `backend/server.py`):
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `NEUROMESH_ENGINE` | `hunyuan3d` | 3D engine: `hunyuan3d` or `shape` (Shap-E fallback) |
+| `NEUROMESH_HUNYUAN_REPO` | `tencent/Hunyuan3D-2mini` | Hunyuan3D model repo |
+| `NEUROMESH_SD_MODEL` | `stabilityai/sdxl-turbo` | Texture / text→image model |
+| `NEUROMESH_SD_CPU_OFFLOAD` | `1` | Offload SD to CPU between calls to save VRAM |
+| `NEUROMESH_MAX_FACES` | `40000` | Triangle budget after mesh decimation |
+
+If the Hunyuan3D install isn't ready yet, set `NEUROMESH_ENGINE=shape` to run on the lightweight Shap-E fallback (lower quality, no extra install).
 
 ## Process Management
 
-If the application fails to bind to the required ports (e.g., "Address already in use"), or if the AI models hang during background processing, you may need to force-stop the Python processes. Execute the following command in an Administrator Command Prompt or PowerShell session:
+If a port is stuck ("Address already in use") or a model hangs, force-stop the Python processes from an Administrator terminal:
 
 ```powershell
 taskkill /F /IM python.exe /T
 ```
 
-*   `/F`: Forcefully terminates the process.
-*   `/IM python.exe`: Targets any process named `python.exe` (like the FastAPI backend server).
-*   `/T`: Terminates all child processes spawned by the main script (kills PyTorch workers and subprocesses).
-
-Run this command when a clean state is required before restarting the backend server.
-
-## Technology Stack
-
-*   **Frontend**: Next.js 15, React 19, Tailwind CSS v4, Zustand.
-*   **3D Engine**: Three.js, React Three Fiber.
-*   **Backend**: FastAPI, Uvicorn.
-*   **AI Models**:
-    *   **Shap-E** (OpneAI): For 3D Mesh Generation.
-    *   **Stable Diffusion v1.5**: For Texture Generation.
-    *   **OpenCV**: For Video Frame Extraction.
+*   `/F` forcefully terminates, `/IM python.exe` targets the servers, `/T` also kills child worker processes.
 
 ## Documentation
-For a detailed analysis of the system architecture, performance trade-offs, and rendering pipelines, please refer to [PROJECT_DETAILS.md](./PROJECT_DETAILS.md).
 
----
-*Developed by *
+*   [INSTALL.md](./INSTALL.md) — full installation guide.
+*   [HUNYUAN3D_SETUP.md](./HUNYUAN3D_SETUP.md) — installing the Hunyuan3D 3D engine.
+*   [PROJECT_DETAILS.md](./PROJECT_DETAILS.md) — architecture, pipelines, and design trade-offs.
+*   [TEAM_GUIDE.md](./TEAM_GUIDE.md) — running and demoing the project.

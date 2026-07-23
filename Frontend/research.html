@@ -93,17 +93,18 @@
         <!-- Page 4: Selected Model -->
         <div class="page page4">
             <div class="page-inner">
-                <h2><span class="num">04.</span> SELECTED MODEL:<br>SHAP-E</h2>
-                <p class="doc-p">Shap-E was selected as the primary 3D generation model. Key advantages:</p>
+                <h2><span class="num">04.</span> SELECTED MODEL:<br>HUNYUAN3D</h2>
+                <p class="doc-p">Tencent Hunyuan3D was selected as the primary 3D generation model. Key advantages:</p>
                 <div class="tech-box">
                     <ul>
-                        <li>Fast generation speed (10–15 seconds)</li>
-                        <li>Works efficiently on consumer GPUs</li>
-                        <li>Generates complete 3D mesh output</li>
-                        <li>Suitable for real-time web applications</li>
-                        <li>Optimized for performance and efficiency</li>
+                        <li>High-quality, watertight geometry</li>
+                        <li>Runs on a single consumer GPU (~12 GB VRAM)</li>
+                        <li>Reconstructs meshes from a single image</li>
+                        <li>Free / open weights (non-commercial license)</li>
+                        <li>Far sharper output than earlier implicit-function models</li>
                     </ul>
                 </div>
+                <p class="doc-p">The lightweight Shap-E model is retained as a fast fallback engine.</p>
             </div>
         </div>
 
@@ -120,7 +121,7 @@
                             hardware requirements, Not suitable for real-time applications.</li>
                     </ul>
                 </div>
-                <p class="doc-p">Due to these limitations, Shap-E was selected.</p>
+                <p class="doc-p">Hunyuan3D was chosen as the balance between NeRF's quality and Shap-E's speed.</p>
             </div>
         </div>
 
@@ -132,7 +133,7 @@
                 <div class="tech-box">
                     <ul>
                         <li>Extract video frames using OpenCV</li>
-                        <li>Select representative frame</li>
+                        <li>Select the sharpest frame (highest focus score)</li>
                         <li>Send frame to AI model</li>
                         <li>Generate corresponding 3D model</li>
                     </ul>

@@ -1,97 +1,85 @@
-# 🚀 Project Installation Guide
+# NeuroMesh — Installation Guide
 
 ## Prerequisites
 
-Before starting, ensure you have the following installed:
-1.  **Python 3.10+**: [Download Here](https://www.python.org/downloads/)
-    *   *Important*: Check "Add Python to PATH" during installation.
-2.  **Node.js (LTS Version)**: [Download Here](https://nodejs.org/)
-3.  **Git**: [Download Here](https://git-scm.com/downloads)
-4.  **NVIDIA Drivers**: Latest drivers for your RTX 5070.
+1.  **Python 3.10** — [download](https://www.python.org/downloads/release/python-31011/). Tick **"Add Python to PATH"**. Version 3.10 is required for the AI dependencies.
+2.  **Git** — [download](https://git-scm.com/downloads).
+3.  **NVIDIA GPU + latest drivers** — ~12 GB VRAM recommended (developed on an RTX 5070).
+
+> **No Node.js required.** The frontend is static HTML/JS and loads Three.js from a CDN. Only Python is needed.
 
 ---
 
-## 1. Backend Setup (The "Brain") 🧠
+## 1. Backend Setup (the AI service)
 
-The backend runs the AI models (Shap-E & Stable Diffusion). It requires a specific PyTorch version for your RTX 5070.
+The backend runs the AI models. It needs a specific PyTorch build for RTX 50-series GPUs.
 
-### Setup Options
-
-You have two options to set up the backend: an **Automated Script** (recommended for RTX 5070) or a **Manual Setup**.
-
-#### Option 1: Automated Script (Recommended) 🚀
-We provide an automated script that creates a virtual environment (`venv310`), installs basic requirements, and uses a robust Python script (`download_pytorch_nightly.py`) to download the ~2.8GB PyTorch Nightly wheel.
-
-Open a terminal (Command Prompt or PowerShell) and run:
+### Option A — Automated (recommended for RTX 50xx)
 ```powershell
 cd backend
 setup_gpu_overnight.bat
 ```
-*Wait for the script to finish. It will automatically create the environment and install all libraries.*
+This creates the `venv310` virtual environment, installs `requirements.txt`, and downloads the PyTorch **nightly** wheel (CUDA 12.8) via `install_pytorch.py`.
 
-#### Option 2: Manual Setup
-
-### A. Create Environment
-Open a terminal (Command Prompt or PowerShell) in the `backend` folder:
+### Option B — Manual
 ```powershell
 cd backend
-python -m venv venv
-.\venv\Scripts\activate
+py -3.10 -m venv venv310
+.\venv310\Scripts\activate
+
+# PyTorch nightly for RTX 50xx (Blackwell). If cu128 fails, try cu126.
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+
+# Everything else
+pip install -r requirements.txt
 ```
-*(You should see `(venv)` at the start of your line)*.
 
-### B. Install Dependencies (Crucial Step!) ⚠️
-Since you have an **RTX 5070**, standard PyTorch might fail. You must install the **Nightly** build:
+### 2. Install the 3D engine (Hunyuan3D)
+The primary 3D engine is **not** on PyPI — install it from Tencent's repo.
+**See [HUNYUAN3D_SETUP.md](./HUNYUAN3D_SETUP.md) for step-by-step instructions.**
 
-1.  **Install PyTorch Nightly**:
-    ```powershell
-    pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
-    ```
-    *(Note: If `cu128` fails, try `cu126` or check PyTorch website for the latest nightly cuda version).*
+> **Want to test before installing Hunyuan3D?** Set the fallback engine and skip this step for now:
+> ```powershell
+> $env:NEUROMESH_ENGINE = "shape"
+> pip install git+https://github.com/openai/shap-e.git
+> ```
+> Shap-E is lower quality but requires no extra build steps.
 
-2.  **Install Other Libraries**:
-    ```powershell
-    pip install fastapi "uvicorn[standard]" python-multipart numpy pillow trimesh diffusers transformers accelerate scipy opencv-python-headless
-    ```
-
-3.  **Verify Setup**:
-    Run the server to check if GPU is detected:
-    ```powershell
-    python server.py
-    ```
-    *   **Success**: You see `Running on http://127.0.0.1:8000` and `GPU Available: True`.
-    *   **Wait**: The first run will download ~5GB of models. This takes time!
+### 3. Run the backend
+```powershell
+.\venv310\Scripts\activate
+python server.py
+```
+*   **Success**: you see `Starting NeuroMesh backend... GPU available: True` and Uvicorn on `http://127.0.0.1:8000`.
+*   **First run** downloads several GB of model weights — be patient.
+*   **Verify** by opening [http://127.0.0.1:8000/](http://127.0.0.1:8000/) — it returns JSON with the engine name and GPU status.
 
 ---
 
-## 2. Frontend Setup (The Website) 🌐
+## 2. Frontend Setup (the website)
 
-The frontend provides the user interface to interact with the AI.
-
-### A. Start the Server
-Open a **new** terminal in the main project folder:
+No install needed — just start the static server:
 ```powershell
 cd Frontend
 run_frontend.bat
 ```
-*   **Success**: You see `Running a local Python HTTP server on port 3000...`.
-*   **Access**: Open your browser to `http://localhost:3000`.
+*   **Success**: `Running a local Python HTTP server on port 3000...`
+*   **Open**: [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 3. How to Run (Daily Usage)
+## 3. Daily Usage
 
-You need **two terminals** open side-by-side:
+Open **two terminals**:
 
-**Terminal 1 (Backend):**
+**Terminal 1 — backend**
 ```powershell
 cd backend
-# Use .\venv\Scripts\activate if you manually created a 'venv' folder
 .\venv310\Scripts\activate
 python server.py
 ```
 
-**Terminal 2 (Frontend):**
+**Terminal 2 — frontend**
 ```powershell
 cd Frontend
 run_frontend.bat
@@ -101,16 +89,20 @@ run_frontend.bat
 
 ## Troubleshooting
 
-### "Address already in use" Error
-If the server says Port 8000 or 3000 is busy:
-1.  Open cmd as Admin.
-2.  Run: `taskkill /F /IM python.exe` (kills both backend and frontend servers).
+### "Address already in use" (port 8000 or 3000)
+Open an Administrator terminal and run:
+```powershell
+taskkill /F /IM python.exe /T
+```
 
-### "Video Extraction Failed"
-If uploading a video fails:
-1.  Ensure your browser has **Hardware Acceleration** enabled.
-2.  Try dragging a **Screenshot** of the video instead (Reliability: 100%).
+### "Out of memory" (CUDA OOM)
+*   Keep `NEUROMESH_SD_CPU_OFFLOAD=1` (the default) so SDXL-Turbo offloads to CPU.
+*   Restart `python server.py` to clear VRAM.
+*   Use the smaller `tencent/Hunyuan3D-2mini` model (the default).
 
-### "Model looks like a blob/cube"
-1.  The AI (Shap-E) prioritizes speed (10s generation) over high fidelity.
-2.  Use simple, clear prompts ("A red chair") and high-contrast videos for best results.
+### "CUDA not available"
+You installed a CPU-only PyTorch. Re-run the nightly install command in Section 1, Option B.
+
+### Model looks rough / low detail
+*   Use clear, well-lit, single-object inputs on plain backgrounds.
+*   For video, use steady, high-contrast footage so the sharpest-frame picker has a clean frame to choose.

@@ -1,21 +1,45 @@
+# ---------------------------------------------------------------------------
+# NeuroMesh backend dependencies (pip-installable)
+#
+# PyTorch is installed SEPARATELY for GPU support — see INSTALL.md
+#   pip install --pre torch torchvision torchaudio \
+#       --index-url https://download.pytorch.org/whl/nightly/cu128
+# ---------------------------------------------------------------------------
+
+# --- Web server ---
 fastapi
 uvicorn[standard]
 python-multipart
+pydantic
+
+# --- Imaging / geometry / video ---
 numpy
 pillow
 trimesh
 scipy
 opencv-python-headless
+
+# --- Diffusion (SDXL-Turbo: textures + text->image stage of text-to-3D) ---
 diffusers
 transformers
 accelerate
 safetensors
-pydantic
 einops
-git+https://github.com/openai/shap-e.git
+huggingface_hub
+
+# --- Background removal (BiRefNet / u2net) ---
 rembg
 onnxruntime
-ipywidgets
 
-# Note: pytorch should be installed manually for GPU support (see INSTALL.md)
-# pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+# ---------------------------------------------------------------------------
+# 3D engine — Hunyuan3D (primary). NOT on PyPI: installed from the Tencent repo.
+# See HUNYUAN3D_SETUP.md for the exact steps. In short:
+#   git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git
+#   cd Hunyuan3D-2 && pip install -e .
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Fallback engine — Shap-E (optional). Only needed if you set ENGINE="shape"
+# in server.py. Uncomment to install:
+# git+https://github.com/openai/shap-e.git
+# ---------------------------------------------------------------------------
