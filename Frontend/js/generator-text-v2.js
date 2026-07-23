@@ -170,7 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
             color: 0xffffff, // Default color
             roughness: 0.1,  // VERY LOW for high gloss/reflection
             metalness: 0.8,  // High metalness to reflect the environment fully
-            envMapIntensity: 2.0 // Strong environmental reflections
+            envMapIntensity: 2.0, // Strong environmental reflections
+            side: THREE.DoubleSide // Render inward-facing normals too (avoids "invisible" meshes)
         });
 
         const loader = new GLTFLoader();
@@ -178,8 +179,10 @@ document.addEventListener('DOMContentLoaded', () => {
             currentMesh = gltf.scene;
 
             // Apply material to all meshes inside and compute normals
+            let meshCount = 0;
             currentMesh.traverse((child) => {
                 if (child.isMesh) {
+                    meshCount++;
                     if (child.geometry) {
                         child.geometry.computeVertexNormals(); // Crucial for reflections
                     }
@@ -188,12 +191,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     child.receiveShadow = true;
                 }
             });
+            console.log(`GLB parsed. Meshes found: ${meshCount}`);
 
             // Center and scale the model
             const box = new THREE.Box3().setFromObject(currentMesh);
-            const center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z);
+            console.log("Model bounding-box size:", size.x.toFixed(3), size.y.toFixed(3), size.z.toFixed(3));
+
+            if (meshCount === 0 || !isFinite(maxDim) || maxDim === 0) {
+                console.error("Model has no renderable geometry (empty or invalid bounds).");
+                if (window.showToast) window.showToast("Model rendered empty (no geometry). Check backend output.", "error");
+                if (loadingText) loadingText.innerText = "MODEL EMPTY (see console)";
+                loadingOverlay.style.display = 'flex';
+                return;
+            }
+
+            const center = box.getCenter(new THREE.Vector3());
             const scale = 3 / maxDim; // scale to fit nicely
 
             currentMesh.scale.set(scale, scale, scale);
@@ -202,6 +216,10 @@ document.addEventListener('DOMContentLoaded', () => {
             scene.add(currentMesh);
         }, undefined, (error) => {
             console.error("Error loading GLTF:", error);
+            if (window.showToast) window.showToast("Failed to render 3D model (invalid GLB). Check console (F12).", "error");
+            if (loadingText) loadingText.innerText = "MODEL RENDER FAILED (see console)";
+            loadingOverlay.style.display = 'flex';
+            loadingOverlay.style.background = 'rgba(255, 0, 0, 0.2)';
         });
 
         // Animate

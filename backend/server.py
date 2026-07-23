@@ -119,6 +119,18 @@ def _get_bg_remover():
 def _get_hunyuan():
     """Load the Hunyuan3D image-to-3D pipeline and mesh post-processors."""
     if "hunyuan" not in _models:
+        # Hunyuan3D needs a CUDA GPU. Fail early with a clear message instead of
+        # crashing deep inside the pipeline with "Torch not compiled with CUDA".
+        if device.type != "cuda":
+            raise RuntimeError(
+                "Hunyuan3D requires a CUDA GPU, but PyTorch reports CUDA is NOT available. "
+                "You are almost certainly running a CPU-only PyTorch. Install the CUDA build:\n"
+                "  pip install --pre --force-reinstall torch torchvision torchaudio "
+                "--index-url https://download.pytorch.org/whl/nightly/cu128\n"
+                "Then verify: python -c \"import torch; print(torch.cuda.is_available())\" -> True. "
+                "(Or set NEUROMESH_ENGINE=shape to run the CPU-friendly fallback engine.)"
+            )
+
         log.info("Loading Hunyuan3D (%s / %s)...", HUNYUAN_REPO, HUNYUAN_SUBFOLDER)
         # Imported lazily so the server still starts (in "shape" mode) on a box
         # where hy3dgen isn't installed yet.
@@ -130,7 +142,7 @@ def _get_hunyuan():
         )
 
         pipe = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
-            HUNYUAN_REPO, subfolder=HUNYUAN_SUBFOLDER
+            HUNYUAN_REPO, subfolder=HUNYUAN_SUBFOLDER, device=device.type
         )
         _models["hunyuan"] = {
             "pipe": pipe,
@@ -262,12 +274,22 @@ def _image_to_mesh(pil_image: Image.Image) -> bytes:
 
             subject = remove(pil_image.convert("RGBA"), session=_get_bg_remover())
             hy = _get_hunyuan()
-            mesh = hy["pipe"](image=subject, num_inference_steps=HUNYUAN_STEPS)[0]
-            for step in hy["clean"]:
-                mesh = step(mesh)
-            mesh = hy["reduce"](mesh, max_facenum=MESH_MAX_FACES)
+            result = hy["pipe"](image=subject, num_inference_steps=HUNYUAN_STEPS)
+            mesh = result[0] if isinstance(result, (list, tuple)) else result
+            # Best-effort cleanup: a failure here (e.g. pymeshlab not available on
+            # Windows) must NOT sink the whole generation — return the raw mesh.
+            try:
+                for step in hy["clean"]:
+                    mesh = step(mesh)
+                mesh = hy["reduce"](mesh, max_facenum=MESH_MAX_FACES)
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Mesh post-processing skipped (%s): %s", type(exc).__name__, exc)
         else:
             mesh = _shape_e_image_to_mesh(pil_image)
+
+        n_verts = len(getattr(mesh, "vertices", []))
+        n_faces = len(getattr(mesh, "faces", []))
+        log.info("Mesh ready: %d verts, %d faces (type=%s)", n_verts, n_faces, type(mesh).__name__)
 
         glb = _mesh_to_glb_bytes(mesh)
         _free_vram()
