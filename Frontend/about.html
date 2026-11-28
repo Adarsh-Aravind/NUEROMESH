@@ -1,223 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Project | NeuroMesh</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-    <link rel="stylesheet" href="css/stacking-cards.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue · NeuroMesh</title>
+  <meta name="description" content="What NeuroMesh is, what it does, and how a photo becomes a 3D model.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
-
 <body>
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
-    </nav>
+  <header class="bar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="bar__nav" id="nav">
+      <li><a href="index.html">Hall</a></li>
+      <li><a href="about.html" aria-current="page">Catalogue</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="members.html">Team</a></li>
+    </ul>
+    <a class="btn" href="generate.html">Start generating</a>
+  </header>
 
-    <!-- Scroll Skew Content Wrapper -->
-    <div id="scroll-content">
-        <section class="section-dark brutal-section"
-            style="padding-top: 15vw; flex-direction: column; align-items: flex-start;">
-            <div class="container" style="max-width: 1200px; margin: 0 auto; width: 100%;">
-                <h1
-                    style="font-family: 'Syncopate'; font-size: 5vw; line-height: 1; margin-bottom: 4rem; -webkit-text-stroke: 1px var(--fg); color: transparent;">
-                    PROJECT <span style="color:var(--accent); -webkit-text-stroke: 0px;">OVERVIEW</span>
-                </h1>
-
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; width: 100%;">
-                    <!-- Core Identity -->
-                    <div class="glass-card gs-reveal" style="border-top: 3px solid var(--fg); padding: 2.5rem;">
-                        <i data-lucide="scan-face"
-                            style="color: var(--fg); width: 32px; height: 32px; margin-bottom: 1.5rem;"></i>
-                        <h3 style="font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 1rem; color: var(--fg);">
-                            THE SYSTEM</h3>
-                        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
-                            <strong style="color: var(--accent);">Photorealistic 3D Model Generation</strong> is an
-                            AI-powered
-                            web-based engine that instantly converts real-world objects from standard 2D photos or video
-                            clips into
-                            high-fidelity, interactive 3D topology.
-                        </p>
-                    </div>
-
-                    <!-- Neural Process -->
-                    <div class="glass-card gs-reveal" style="border-top: 3px solid var(--secondary); padding: 2.5rem;">
-                        <i data-lucide="cpu"
-                            style="color: var(--secondary); width: 32px; height: 32px; margin-bottom: 1.5rem;"></i>
-                        <h3 style="font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 1rem; color: var(--fg);">
-                            DEEP RECONSTRUCTION</h3>
-                        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
-                            The architecture analyzes visual input using advanced deep learning models to autonomously
-                            reconstruct
-                            the object's structural geometry and texture, outputting a highly accurate 3D spatial
-                            representation.
-                        </p>
-                    </div>
-
-                    <!-- Impact -->
-                    <div class="glass-card gs-reveal" style="border-top: 3px solid #ff3333; padding: 2.5rem;">
-                        <i data-lucide="zap"
-                            style="color: #ff3333; width: 32px; height: 32px; margin-bottom: 1.5rem;"></i>
-                        <h3 style="font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 1rem; color: var(--fg);">
-                            ZERO MODELING</h3>
-                        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
-                            This autonomous pipeline allows end-users to quickly generate production-ready 3D assets
-                            entirely
-                            from scratch, completely bypassing hours of tedious manual topological modeling.
-                        </p>
-                    </div>
-
-                    <!-- Platform -->
-                    <div class="glass-card gs-reveal"
-                        style="border-top: 3px solid var(--accent); padding: 2.5rem; background: rgba(0, 255, 68, 0.05);">
-                        <i data-lucide="terminal"
-                            style="color: var(--accent); width: 32px; height: 32px; margin-bottom: 1.5rem;"></i>
-                        <h3
-                            style="font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 1rem; color: var(--accent);">
-                            VIBECODE TERMINAL</h3>
-                        <p style="color: var(--text-muted); line-height: 1.8; font-size: 1.1rem;">
-                            <strong style="color: var(--fg);">Vibecode</strong> is the web application developed to
-                            deploy this architecture,
-                            providing a real-time, browser-native interface for generating, viewing, and modifying the
-                            AI-generated assets directly in 3D space.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- 3D Sticky Stacking Cards Section -->
-    <section style="padding: 10vh 0; background: #030303;">
-        <h1
-            style="font-family: 'Syncopate'; font-size: clamp(3rem, 6vw, 6rem); text-align: center; margin-bottom: 4rem; -webkit-text-stroke: 1px var(--fg); color: transparent;">
-            DEEP <span style="color:var(--accent); -webkit-text-stroke: 0px;">DIVE</span>
-        </h1>
-
-        <ul id="cards">
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">01</span>
-                    <h2>Project Objective</h2>
-                    <ul class="card-text">
-                        <li>Convert photos and video clips into 3D models automatically</li>
-                        <li>Reduce manual effort required in traditional 3D modeling</li>
-                        <li>Enable real-time 3D generation using AI</li>
-                        <li>Provide an interactive platform for viewing and editing models</li>
-                        <li>Utilize GPU acceleration for fast processing</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">02</span>
-                    <h2>Key Features</h2>
-                    <ul class="card-text">
-                        <li>Generate 3D models from photos</li>
-                        <li>Generate 3D models from video clips</li>
-                        <li>AI-based texture generation</li>
-                        <li>Real-time 3D model visualization</li>
-                        <li>Material editing (roughness, metalness, etc.)</li>
-                        <li>Fast local GPU processing</li>
-                        <li>Interactive browser-based interface</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">03</span>
-                    <h2>How the System Works</h2>
-                    <ul class="card-text">
-                        <li>User uploads a photo or video clip</li>
-                        <li>Video frames or image data are extracted</li>
-                        <li>AI model (Hunyuan3D) generates the 3D mesh</li>
-                        <li>SDXL-Turbo generates realistic textures</li>
-                        <li>The 3D model is displayed in the browser using Three.js</li>
-                        <li>User can interact and edit the model in real time</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">04</span>
-                    <h2>Technologies Used</h2>
-                    <ul class="card-text">
-                        <li><strong>Frontend:</strong> HTML5, CSS3, vanilla JavaScript</li>
-                        <li><strong>Backend:</strong> Python, FastAPI</li>
-                        <li><strong>AI Models:</strong> Hunyuan3D, SDXL-Turbo, PyTorch with CUDA</li>
-                        <li><strong>3D Rendering:</strong> Three.js (WebGL)</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">05</span>
-                    <h2>Key Advantage</h2>
-                    <ul class="card-text">
-                        <li>Fully automated 3D model generation</li>
-                        <li>Runs locally using GPU acceleration</li>
-                        <li>Local generation (typically ~15–60 seconds)</li>
-                        <li>No manual modeling required</li>
-                        <li>Real-time visualization and editing</li>
-                    </ul>
-                </div>
-            </li>
-            <li class="card-wrapper">
-                <div class="card__content">
-                    <span class="number">06</span>
-                    <h2>Future Improvements</h2>
-                    <ul class="card-text">
-                        <li>Improve photorealism quality</li>
-                        <li>Support multiple image inputs</li>
-                        <li>Improve model accuracy</li>
-                        <li>Cloud deployment support</li>
-                    </ul>
-                </div>
-            </li>
-        </ul>
+  <main id="main">
+    <section class="plate">
+      <div class="plate__copy">
+        <p class="label label--accent">Catalogue</p>
+        <h1>What NeuroMesh is, and how it works.</h1>
+        <p>A web application that turns a photo, a sentence or a short video clip into a 3D model you can turn, recolour and export. Everything runs on your own graphics card.</p>
+      </div>
+      <div class="plate__stage" data-plate="vase">
+        <div class="tag">
+          <span class="tag__no label"><span class="cat">No. 021</span> · Vessel</span>
+          <p class="tag__name">Reference object</p>
+          <p class="tag__body">Drawn in code for this page. Drag to turn it.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer
-        style="height: 40vh; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column;">
-        <h2 style="font-family: 'Syncopate'; font-size: 3rem; margin-bottom:1rem;"><a href="index.html"
-                style="color: inherit; text-decoration: none;">NEUROMESH</a></h2>
-        <p>© 2026 Final Year Project</p>
-    </footer>
+    <div class="wrap">
+      <div class="entries">
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.1</span><h2>The system</h2></header>
+          <div class="entry__body">
+            <p>NeuroMesh converts real objects in ordinary photos or video clips into textured, interactive 3D meshes. The models read the visual input, reconstruct the object's shape, and return a file you can inspect in the browser straight away.</p>
+            <p>The point is to skip the hours of manual modelling a 3D asset normally takes, so anyone with a photo can start from a usable model instead of an empty scene.</p>
+          </div>
+        </article>
 
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/liquid-transition.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
-    <style>
-        @media (max-width: 768px) {
-            .grid-split {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.2</span><h2>What it sets out to do</h2></header>
+          <div class="entry__body">
+            <ul class="ruled">
+              <li>Convert photos and video clips into 3D models automatically</li>
+              <li>Reduce the manual effort of traditional 3D modelling</li>
+              <li>Generate 3D in close to real time using AI</li>
+              <li>Provide an interactive place to view and edit the result</li>
+              <li>Use GPU acceleration for fast processing</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.3</span><h2>What it can do</h2></header>
+          <div class="entry__body">
+            <ul class="ruled">
+              <li>Generate a 3D model from a photo</li>
+              <li>Generate a 3D model from a text prompt</li>
+              <li>Generate a 3D model from a short video clip</li>
+              <li>Generate texture images from a text prompt</li>
+              <li>Show the model live in the browser, with studio lighting</li>
+              <li>Edit the material: colour, roughness and metalness</li>
+              <li>Export the result as a .glb file</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.4</span><h2>How a photo becomes a model</h2></header>
+          <div class="entry__body">
+            <ol class="steps">
+              <li>You upload a photo or a short clip, or type a prompt.</li>
+              <li>For a clip, frames are sampled and the sharpest is kept. For a prompt, SDXL-Turbo draws a reference image first.</li>
+              <li>BiRefNet removes the background so only the object is left.</li>
+              <li>Hunyuan3D reconstructs the 3D mesh from that single image.</li>
+              <li>The mesh is cleaned and reduced to a 40,000 triangle budget, then sent back as .glb.</li>
+              <li>Three.js renders it in your browser, where you can turn it, recolour it and download it.</li>
+            </ol>
+            <p class="note"><strong>Honest about video.</strong> Video to 3D uses one well-chosen frame. It is not multi-view photogrammetry.</p>
+          </div>
+        </article>
+
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.5</span><h2>What it is built with</h2></header>
+          <div class="entry__body">
+            <dl class="spec">
+              <dt>Frontend</dt><dd>HTML, CSS and vanilla JavaScript. No build step.</dd>
+              <dt>3D rendering</dt><dd>Three.js (WebGL)</dd>
+              <dt>Backend</dt><dd>Python with FastAPI and Uvicorn</dd>
+              <dt>3D model</dt><dd>Tencent Hunyuan3D, with Shap-E as a lightweight fallback</dd>
+              <dt>Images and textures</dt><dd>SDXL-Turbo</dd>
+              <dt>Background removal</dt><dd>BiRefNet, through rembg</dd>
+              <dt>Compute</dt><dd>PyTorch with CUDA on a local NVIDIA GPU</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.6</span><h2>Why it is useful</h2></header>
+          <div class="entry__body">
+            <ul class="ruled">
+              <li>Fully automated: no manual modelling to get a first model</li>
+              <li>Runs locally on your GPU. No cloud APIs, no uploads</li>
+              <li>Typically 15 to 60 seconds per model on a local GPU</li>
+              <li>See and edit the result in real time</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry rv">
+          <header class="entry__head"><span class="cat">C.7</span><h2>What comes next</h2></header>
+          <div class="entry__body">
+            <ul class="ruled">
+              <li>Better photorealism in the generated textures</li>
+              <li>Several input images for one model</li>
+              <li>More accurate geometry</li>
+              <li>Optional cloud deployment</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <section class="lead-out">
+        <h2>Bring a photograph, a sentence or a clip. Leave with a .glb file.</h2>
+        <a class="btn" href="generate.html">Start generating</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <span>A final-year project, 2026.</span>
+    <nav class="colophon__links" aria-label="Footer">
+      <a href="index.html">Hall</a><a href="research.html">Research</a><a href="members.html">Team</a><a href="generate.html">Start generating</a>
+    </nav>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script type="module">
+    import { mountPlate } from './js/specimens.js';
+    mountPlate(document.querySelector('[data-plate]'), 'vase');
+  </script>
 </body>
-
 </html>

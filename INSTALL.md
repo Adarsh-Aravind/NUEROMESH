@@ -1,108 +1,94 @@
-# NeuroMesh — Installation Guide
+# NeuroMesh: Installation Guide
 
 ## Prerequisites
 
-1.  **Python 3.10** — [download](https://www.python.org/downloads/release/python-31011/). Tick **"Add Python to PATH"**. Version 3.10 is required for the AI dependencies.
-2.  **Git** — [download](https://git-scm.com/downloads).
-3.  **NVIDIA GPU + latest drivers** — ~12 GB VRAM recommended (developed on an RTX 5070).
+1. **Python 3.10.** Hunyuan3D is tested on 3.10. Other versions can sit alongside it.
+   ```powershell
+   winget install -e --id Python.Python.3.10 --scope user
+   ```
+2. **Git**: [download](https://git-scm.com/downloads).
+3. **NVIDIA GPU with 12 GB of VRAM** and current drivers (developed on an RTX 5070), plus **16 GB of system RAM**.
+4. **About 25 GB of free disk** on the drive that holds the project: roughly 6 GB for the Python environment, and about 14 GB of model weights after setup. FLUX needs about 23 GB free while it is being prepared.
 
-> **No Node.js required.** The frontend is static HTML/JS and loads Three.js from a CDN. Only Python is needed.
-
----
-
-## 1. Backend Setup (the AI service)
-
-The backend runs the AI models. It needs a specific PyTorch build for RTX 50-series GPUs.
-
-### Option A — Automated (recommended for RTX 50xx)
-```powershell
-cd backend
-setup_gpu_overnight.bat
-```
-This creates the `venv310` virtual environment, installs `requirements.txt`, and downloads the PyTorch **nightly** wheel (CUDA 12.8) via `install_pytorch.py`.
-
-### Option B — Manual
-```powershell
-cd backend
-py -3.10 -m venv venv310
-.\venv310\Scripts\activate
-
-# PyTorch nightly for RTX 50xx (Blackwell). If cu128 fails, try cu126.
-pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
-
-# Everything else
-pip install -r requirements.txt
-```
-
-### 2. Install the 3D engine (Hunyuan3D)
-The primary 3D engine is **not** on PyPI — install it from Tencent's repo.
-**See [HUNYUAN3D_SETUP.md](./HUNYUAN3D_SETUP.md) for step-by-step instructions.**
-
-> **Want to test before installing Hunyuan3D?** Set the fallback engine and skip this step for now:
-> ```powershell
-> $env:NEUROMESH_ENGINE = "shape"
-> pip install git+https://github.com/openai/shap-e.git
-> ```
-> Shap-E is lower quality but requires no extra build steps.
-
-### 3. Run the backend
-```powershell
-.\venv310\Scripts\activate
-python server.py
-```
-*   **Success**: you see `Starting NeuroMesh backend... GPU available: True` and Uvicorn on `http://127.0.0.1:8000`.
-*   **First run** downloads several GB of model weights — be patient.
-*   **Verify** by opening [http://127.0.0.1:8000/](http://127.0.0.1:8000/) — it returns JSON with the engine name and GPU status.
+> **No Node.js required.** The frontend is static HTML/JS and loads Three.js from a CDN.
 
 ---
 
-## 2. Frontend Setup (the website)
+## 1. Backend setup (one time)
 
-No install needed — just start the static server:
+```powershell
+cd backend
+setup_gpu.bat
+```
+This script:
+- creates `backend\venv` with Python 3.10
+- installs **stable** PyTorch for CUDA 12.8, which supports RTX 50-series cards (no nightly builds needed)
+- installs `requirements.txt`
+- clones the Hunyuan3D 2.1 code next to the project, into `..\..\Hunyuan3D-2.1`
+
+## 2. Download the models (one time)
+
+```powershell
+download_models.bat
+```
+
+| Model | Used for | Download | Kept on disk |
+|---|---|---|---|
+| BiRefNet | Removes the background from photos | ~1 GB | ~1 GB |
+| Hunyuan3D 2.1 (shape) | Image to 3D mesh | ~7.4 GB | ~7.4 GB |
+| FLUX.2 [klein] 4B | Text to reference image | ~16 GB | ~5 GB (shrunk to 4-bit) |
+
+- Everything goes into `backend\models` (gitignored).
+- Interrupted downloads resume. Re-run the script any time; finished models are skipped.
+- `download_models.bat --check` only reports what is present.
+- `download_models.bat --skip-flux` skips FLUX, if you only need image and video to 3D.
+- If the old `venv310` folder is still there, the script offers to delete it to free space.
+
+You can also skip this step: the server downloads anything missing on the first request that needs it. It just makes that first request very slow.
+
+## 3. Run
+
+**Terminal 1: backend**
+```powershell
+cd backend
+run_server.bat
+```
+Check [http://127.0.0.1:8000/](http://127.0.0.1:8000/). It should return `"engine_ready": true` and your GPU name.
+
+**Terminal 2: frontend**
 ```powershell
 cd Frontend
 run_frontend.bat
 ```
-*   **Success**: `Running a local Python HTTP server on port 3000...`
-*   **Open**: [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000). The generator pages show whether the engine is online.
 
 ---
 
-## 3. Daily Usage
+## Settings (environment variables, all optional)
 
-Open **two terminals**:
+| Variable | Default | Purpose |
+|---|---|---|
+| `NEUROMESH_ENGINE` | `hunyuan3d` | `hunyuan3d`, or `shape` for the Shap-E fallback |
+| `NEUROMESH_HUNYUAN_REPO` | `tencent/Hunyuan3D-2.1` | Shape model repo. `tencent/Hunyuan3D-2mini` (with subfolder `hunyuan3d-dit-v2-mini-turbo`) is lighter |
+| `NEUROMESH_HUNYUAN_SUBFOLDER` | `hunyuan3d-dit-v2-1` | Subfolder inside that repo |
+| `NEUROMESH_HUNYUAN_STEPS` | `30` | Denoising steps. Up to 50 for slightly more detail, fewer for speed |
+| `NEUROMESH_OCTREE_RESOLUTION` | `384` | Mesh extraction resolution. Lower it (256) if you run out of VRAM |
+| `NEUROMESH_MAX_FACES` | `40000` | Triangle budget after decimation |
+| `NEUROMESH_T2I_MODEL` | `flux2-klein` | Text to image: `flux2-klein`, or `sdxl-turbo` (lighter) |
+| `NEUROMESH_MODELS_DIR` | `backend\models` | Where all weights are stored |
+| `NEUROMESH_HUNYUAN_CODE` | `..\..\Hunyuan3D-2.1\hy3dshape` | Location of the Hunyuan3D 2.1 code |
 
-**Terminal 1 — backend**
-```powershell
-cd backend
-.\venv310\Scripts\activate
-python server.py
-```
-
-**Terminal 2 — frontend**
-```powershell
-cd Frontend
-run_frontend.bat
-```
+The API also accepts an optional `seed` (JSON field for text, form field for images), and returns the seed it used in the `X-NeuroMesh-Seed` header so you can reproduce a result.
 
 ---
 
 ## Troubleshooting
 
-### "Address already in use" (port 8000 or 3000)
-Open an Administrator terminal and run:
-```powershell
-taskkill /F /IM python.exe /T
-```
-
-### "Out of memory" (CUDA OOM)
-*   Keep `NEUROMESH_SD_CPU_OFFLOAD=1` (the default) so SDXL-Turbo offloads to CPU.
-*   Restart `python server.py` to clear VRAM.
-*   Use the smaller `tencent/Hunyuan3D-2mini` model (the default).
-
-### "CUDA not available"
-You installed a CPU-only PyTorch. Re-run the nightly install command in Section 1, Option B.
-
-### Model looks rough / low detail
-*   Use clear, well-lit, single-object inputs on plain backgrounds.
-*   For video, use steady, high-contrast footage so the sharpest-frame picker has a clean frame to choose.
+| Symptom | Fix |
+|---|---|
+| Health check says `"engine_ready": false` | The Hunyuan3D 2.1 code is missing. Re-run `setup_gpu.bat`, or set `NEUROMESH_HUNYUAN_CODE`. |
+| `CUDA available: False` | A CPU-only PyTorch got installed. Run `venv\Scripts\pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128`. |
+| CUDA out of memory | Set `NEUROMESH_OCTREE_RESOLUTION=256`, or `NEUROMESH_T2I_MODEL=sdxl-turbo`. Restart the server. |
+| "Not enough disk space" while preparing FLUX | Free space, or run `download_models.bat --skip-flux` and use `NEUROMESH_T2I_MODEL=sdxl-turbo`. |
+| Port 8000 or 3000 already in use | `taskkill /F /IM python.exe /T` in an Administrator terminal. |
+| Rough or blobby model | Use one clear, well-lit object on a plain background. For video, use steady footage. |

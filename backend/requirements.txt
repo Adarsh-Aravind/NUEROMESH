@@ -1,9 +1,13 @@
 # ---------------------------------------------------------------------------
-# NeuroMesh backend dependencies (pip-installable)
+# NeuroMesh backend dependencies. Python 3.10.
 #
-# PyTorch is installed SEPARATELY for GPU support — see INSTALL.md
-#   pip install --pre torch torchvision torchaudio \
-#       --index-url https://download.pytorch.org/whl/nightly/cu128
+# PyTorch is installed SEPARATELY first (stable CUDA 12.8 build, supports
+# RTX 50-series / Blackwell). setup_gpu.bat does this for you:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#
+# Hunyuan3D 2.1 is not on PyPI: clone it next to this project (see
+# HUNYUAN3D_SETUP.md). Only its shape model is used, so the packages below
+# are the shape-only subset of its requirements.
 # ---------------------------------------------------------------------------
 
 # --- Web server ---
@@ -13,33 +17,33 @@ python-multipart
 pydantic
 
 # --- Imaging / geometry / video ---
-numpy
+numpy<2.3
 pillow
-trimesh
 scipy
 opencv-python-headless
+trimesh
+pymeshlab
+pygltflib
 
-# --- Diffusion (SDXL-Turbo: textures + text->image stage of text-to-3D) ---
-diffusers
+# --- Diffusion / model loading ---
+diffusers>=0.37
 transformers
 accelerate
 safetensors
-einops
 huggingface_hub
+bitsandbytes          # 4-bit FLUX.2 klein so it fits 12 GB VRAM / 16 GB RAM
+einops
+omegaconf
+pyyaml
+tqdm
+timm
+pytorch-lightning     # imported by Hunyuan3D's model code
 
 # --- Background removal (BiRefNet / u2net) ---
 rembg
 onnxruntime
 
 # ---------------------------------------------------------------------------
-# 3D engine — Hunyuan3D (primary). NOT on PyPI: installed from the Tencent repo.
-# See HUNYUAN3D_SETUP.md for the exact steps. In short:
-#   git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git
-#   cd Hunyuan3D-2 && pip install -e .
-# ---------------------------------------------------------------------------
-
-# ---------------------------------------------------------------------------
-# Fallback engine — Shap-E (optional). Only needed if you set ENGINE="shape"
-# in server.py. Uncomment to install:
+# Fallback engine: Shap-E (optional). Only needed with NEUROMESH_ENGINE=shape.
 # git+https://github.com/openai/shap-e.git
 # ---------------------------------------------------------------------------

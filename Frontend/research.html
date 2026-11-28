@@ -1,262 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeuroMesh | Research & Methodology</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Outfit:wght@300;400;600;800&family=Inconsolata:wght@300;400;700&display=swap"
-        rel="stylesheet">
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/research.css">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-    <!-- Locomotive Scroll CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research notes · NeuroMesh</title>
+  <meta name="description" content="Why NeuroMesh uses Hunyuan3D, how video input is handled, and what was considered along the way.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-<body class="research-page">
-    <!-- Global Overlay & Custom Cursor -->
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <header class="bar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="bar__nav" id="nav">
+      <li><a href="index.html">Hall</a></li>
+      <li><a href="about.html">Catalogue</a></li>
+      <li><a href="research.html" aria-current="page">Research</a></li>
+      <li><a href="members.html">Team</a></li>
+    </ul>
+    <a class="btn" href="generate.html">Start generating</a>
+  </header>
 
-    <!-- Brutal Navigation -->
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH"
-                    style="color: var(--primary-color);">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
-    </nav>
-
-    <!-- 3D Vertical Slider Architecture -->
-    <div class="wrapper active-page1" id="js-scroll">
-        <!-- Page 1: Overview -->
-        <div class="page page1">
-            <div class="page-inner">
-                <h1 class="hero-title">RESEARCH & ANALYSIS</h1>
-                <h2>01. OVERVIEW</h2>
-                <p class="doc-p">This project focuses on developing an AI-powered system capable of generating
-                    photorealistic 3D models from images and video clips. The research explores modern generative AI
-                    techniques, GPU acceleration, and real-time rendering to enable fast and automated 3D
-                    reconstruction.</p>
-            </div>
+  <main id="main">
+    <section class="plate">
+      <div class="plate__copy">
+        <p class="label label--accent">Research wing</p>
+        <h1>Field notes on turning images into geometry.</h1>
+        <p>The problem, the models we compared, and why the pipeline looks the way it does.</p>
+      </div>
+      <div class="plate__stage" data-plate="crystal">
+        <div class="tag">
+          <span class="tag__no label"><span class="cat">No. 030</span> · Mineral</span>
+          <p class="tag__name">Faceted reference</p>
+          <p class="tag__body">Drawn in code for this page. Flat facets show how a mesh is just triangles.</p>
         </div>
+      </div>
+    </section>
 
-        <!-- Page 2: Problem Analysis -->
-        <div class="page page2">
-            <div class="page-inner">
-                <h2><span class="num">02.</span> PROBLEM ANALYSIS</h2>
-                <p class="doc-p">Traditional 3D model creation has major limitations:</p>
-                <div class="tech-box">
-                    <ul>
-                        <li>Requires manual modeling using professional tools</li>
-                        <li>Time-consuming and complex process</li>
-                        <li>Requires technical expertise</li>
-                        <li>Not suitable for real-time applications</li>
-                        <li>Difficult for rapid prototyping</li>
-                    </ul>
-                </div>
-                <p class="doc-p">These challenges highlight the need for an automated AI-based solution.</p>
-            </div>
-        </div>
-
-        <!-- Page 3: AI-Based Solution -->
-        <div class="page page3">
-            <div class="page-inner">
-                <h2><span class="num">03.</span> AI-BASED SOLUTION</h2>
-                <p class="doc-p">Generative AI models can reconstruct 3D geometry from visual input. Capabilities
-                    include:</p>
-                <div class="tech-box">
-                    <ul>
-                        <li>Understanding object shape and structure</li>
-                        <li>Predicting 3D depth and geometry</li>
-                        <li>Generating complete 3D meshes</li>
-                        <li>Applying realistic textures</li>
-                    </ul>
-                </div>
-                <p class="doc-p">This enables automated and fast 3D model creation.</p>
-            </div>
-        </div>
-
-        <!-- Page 4: Selected Model -->
-        <div class="page page4">
-            <div class="page-inner">
-                <h2><span class="num">04.</span> SELECTED MODEL:<br>HUNYUAN3D</h2>
-                <p class="doc-p">Tencent Hunyuan3D was selected as the primary 3D generation model. Key advantages:</p>
-                <div class="tech-box">
-                    <ul>
-                        <li>High-quality, watertight geometry</li>
-                        <li>Runs on a single consumer GPU (~12 GB VRAM)</li>
-                        <li>Reconstructs meshes from a single image</li>
-                        <li>Free / open weights (non-commercial license)</li>
-                        <li>Far sharper output than earlier implicit-function models</li>
-                    </ul>
-                </div>
-                <p class="doc-p">The lightweight Shap-E model is retained as a fast fallback engine.</p>
-            </div>
-        </div>
-
-        <!-- Page 5: Alternative Methods -->
-        <div class="page page5">
-            <div class="page-inner">
-                <h2><span class="num">05.</span> ALTERNATIVE METHODS</h2>
-                <p class="doc-p">Neural Radiance Fields (NeRF) was evaluated as an alternative.</p>
-                <div class="tech-box">
-                    <ul>
-                        <li style="color: #00ff44;"><strong>Advantages:</strong> High visual realism, Detailed output
-                            quality.</li>
-                        <li style="color: #ff3333;"><strong>Limitations:</strong> Very slow generation time, High
-                            hardware requirements, Not suitable for real-time applications.</li>
-                    </ul>
-                </div>
-                <p class="doc-p">Hunyuan3D was chosen as the balance between NeRF's quality and Shap-E's speed.</p>
-            </div>
-        </div>
-
-        <!-- Page 6: Video Processing Method -->
-        <div class="page page6">
-            <div class="page-inner">
-                <h2><span class="num">06.</span> VIDEO PROCESSING METHOD</h2>
-                <p class="doc-p">Video input is processed using computer vision techniques. Process:</p>
-                <div class="tech-box">
-                    <ul>
-                        <li>Extract video frames using OpenCV</li>
-                        <li>Select the sharpest frame (highest focus score)</li>
-                        <li>Send frame to AI model</li>
-                        <li>Generate corresponding 3D model</li>
-                    </ul>
-                </div>
-                <p class="doc-p">This enables real-world object reconstruction.</p>
-            </div>
-        </div>
-
-        <!-- Page 7: GPU Acceleration -->
-        <div class="page page7">
-            <div class="page-inner">
-                <h2><span class="num">07.</span> GPU ACCELERATION</h2>
-                <p class="doc-p">GPU acceleration is essential for efficient AI processing.</p>
-                <div class="tech-box">
-                    <p>> PyTorch</p>
-                    <p>> CUDA GPU Acceleration</p>
-                    <br>
-                    <ul>
-                        <li>Faster generation speed</li>
-                        <li>Reduced processing time</li>
-                        <li>Real-time performance</li>
-                        <li>Efficient AI inference</li>
-                    </ul>
-                </div>
-                <br><br>
-                <p class="credit" style="color: #bbb; font-size: 0.9rem;">© 2026 Final Year Project | Research</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation DOT Panel -->
-    <div class="nav-panel">
-        <div class="scroll-btn up"></div>
-        <div class="scroll-btn down"></div>
-        <nav>
-            <ul>
-                <li data-target="1" class="nav-btn nav-page1 active"></li>
-                <li data-target="2" class="nav-btn nav-page2"></li>
-                <li data-target="3" class="nav-btn nav-page3"></li>
-                <li data-target="4" class="nav-btn nav-page4"></li>
-                <li data-target="5" class="nav-btn nav-page5"></li>
-                <li data-target="6" class="nav-btn nav-page6"></li>
-                <li data-target="7" class="nav-btn nav-page7"></li>
-            </ul>
+    <div class="wrap">
+      <div class="notes">
+        <nav class="toc" aria-label="Notes">
+          <p class="label">Contents</p>
+          <ol>
+            <li><a href="#overview"><span>01</span>Overview</a></li>
+            <li><a href="#problem"><span>02</span>The problem</a></li>
+            <li><a href="#approach"><span>03</span>The approach</a></li>
+            <li><a href="#model"><span>04</span>Hunyuan3D</a></li>
+            <li><a href="#alternatives"><span>05</span>Alternatives</a></li>
+            <li><a href="#video"><span>06</span>Video input</a></li>
+            <li><a href="#gpu"><span>07</span>The GPU</a></li>
+          </ol>
         </nav>
+
+        <div>
+          <section class="note-sec rv" id="overview">
+            <span class="cat">01</span>
+            <h2>Overview</h2>
+            <p>This project builds a system that generates 3D models from images and video clips. It brings together generative AI, GPU acceleration and real-time rendering so that 3D reconstruction is fast and automatic.</p>
+          </section>
+
+          <section class="note-sec rv" id="problem">
+            <span class="cat">02</span>
+            <h2>The problem with modelling by hand</h2>
+            <ul class="ruled">
+              <li>It needs professional modelling tools</li>
+              <li>It is slow and complex</li>
+              <li>It needs technical skill</li>
+              <li>It does not suit real-time use</li>
+              <li>It makes quick prototyping hard</li>
+            </ul>
+            <p>Together these point to an automated, AI-based approach.</p>
+          </section>
+
+          <section class="note-sec rv" id="approach">
+            <span class="cat">03</span>
+            <h2>The approach</h2>
+            <p>Generative models can reconstruct 3D geometry from visual input. They can read an object's shape and structure, predict depth, produce a complete mesh and apply a texture to it.</p>
+            <div class="flow" aria-label="Image to 3D pipeline">
+              <span>Image</span><i>→</i><span>BiRefNet: isolate the object</span><i>→</i><span>Hunyuan3D: reconstruct</span><i>→</i><span>Clean up, 40k triangles</span><i>→</i><span>.glb</span>
+            </div>
+          </section>
+
+          <section class="note-sec rv" id="model">
+            <span class="cat">04</span>
+            <h2>The selected model: Hunyuan3D</h2>
+            <p>Tencent's Hunyuan3D is the main 3D generation model.</p>
+            <ul class="ruled">
+              <li>High-quality, watertight geometry</li>
+              <li>Runs on a single consumer GPU, about 12 GB of VRAM</li>
+              <li>Reconstructs a mesh from a single image</li>
+              <li>Open weights, under a non-commercial licence</li>
+              <li>Much sharper output than earlier implicit-function models</li>
+            </ul>
+            <p>The lightweight Shap-E model stays in as a fast fallback engine.</p>
+          </section>
+
+          <section class="note-sec rv" id="alternatives">
+            <span class="cat">05</span>
+            <h2>Alternatives we weighed</h2>
+            <table class="compare">
+              <thead><tr><th scope="col">Method</th><th scope="col">Strength</th><th scope="col">Limitation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">NeRF</th><td>High visual realism, detailed output</td><td>Very slow, heavy hardware, not suited to real-time use</td></tr>
+                <tr><th scope="row">Shap-E</th><td>Fast, no heavy install</td><td>Soft, low-detail meshes. Kept as the fallback</td></tr>
+                <tr class="is-pick"><th scope="row">Hunyuan3D</th><td>Sharp, watertight meshes from one image</td><td>Heavier install, longer run than Shap-E</td></tr>
+              </tbody>
+            </table>
+            <p>Hunyuan3D sits between NeRF's quality and Shap-E's speed, which is why it was chosen.</p>
+          </section>
+
+          <section class="note-sec rv" id="video">
+            <span class="cat">06</span>
+            <h2>How video input works</h2>
+            <ol class="steps">
+              <li>OpenCV extracts frames from the clip.</li>
+              <li>Each frame gets a focus score (variance of the Laplacian) and the sharpest one is kept.</li>
+              <li>That frame goes into the image to 3D pipeline.</li>
+              <li>The matching 3D model comes back.</li>
+            </ol>
+            <p>Picking the frame on the server is more reliable than grabbing a fixed timestamp in the browser, which often lands on a blurred frame.</p>
+          </section>
+
+          <section class="note-sec rv" id="gpu">
+            <span class="cat">07</span>
+            <h2>Why it needs a GPU</h2>
+            <p>The models run through PyTorch with CUDA acceleration. That is what makes generation fast enough to use interactively: shorter processing times and efficient inference on a single local card.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="lead-out">
+        <h2>Read enough? Try it on your own photo.</h2>
+        <a class="btn" href="generate.html">Start generating</a>
+      </section>
     </div>
+  </main>
 
-    <!-- Main Logic -->
-    <script src="js/main.js"></script>
-    <script>
-        lucide.createIcons();
+  <footer class="colophon">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <span>A final-year project, 2026.</span>
+    <nav class="colophon__links" aria-label="Footer">
+      <a href="index.html">Hall</a><a href="about.html">Catalogue</a><a href="members.html">Team</a><a href="generate.html">Start generating</a>
+    </nav>
+  </footer>
 
-        // 3D Vertical Slider Logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const wrap = document.querySelector(".wrapper");
-            const pages = document.querySelectorAll(".page").length;
-            let scrolling = false;
-            let currentPage = 1;
-            const navPanel = document.querySelector(".nav-panel");
-            const scrollBtns = document.querySelectorAll(".scroll-btn");
-            const navBtns = document.querySelectorAll(".nav-btn");
-
-            function manageClasses() {
-                wrap.className = "wrapper";
-                wrap.classList.add("active-page" + currentPage);
-
-                navBtns.forEach(btn => btn.classList.remove("active"));
-                document.querySelector(".nav-page" + currentPage).classList.add("active");
-
-                navPanel.classList.add("invisible");
-                scrolling = true;
-                setTimeout(function () {
-                    navPanel.classList.remove("invisible");
-                    scrolling = false;
-                }, 1000);
-            }
-
-            function navigateUp() {
-                if (currentPage > 1) {
-                    currentPage--;
-                    manageClasses();
-                }
-            }
-
-            function navigateDown() {
-                if (currentPage < pages) {
-                    currentPage++;
-                    manageClasses();
-                }
-            }
-
-            // Mousewheel Navigation (Prevent Native Scroll Conflict)
-            document.addEventListener("wheel", function (e) {
-                e.preventDefault();
-                if (!scrolling) {
-                    if (e.deltaY < 0) {
-                        navigateUp();
-                    } else if (e.deltaY > 0) {
-                        navigateDown();
-                    }
-                }
-            }, { passive: false });
-
-            // Arrow Navigation
-            scrollBtns.forEach(btn => {
-                btn.addEventListener("click", function () {
-                    if (this.classList.contains("up")) navigateUp();
-                    else navigateDown();
-                });
-            });
-
-            // Dot Navigation
-            navBtns.forEach(btn => {
-                btn.addEventListener("click", function () {
-                    if (!scrolling && !this.classList.contains("active")) {
-                        const target = parseInt(this.getAttribute("data-target"));
-                        currentPage = target;
-                        manageClasses();
-                    }
-                });
-            });
-        });
-    </script>
+  <script src="js/site.js"></script>
+  <script type="module">
+    import { mountPlate } from './js/specimens.js';
+    mountPlate(document.querySelector('[data-plate]'), 'crystal');
+    // contents: mark the note in view
+    const links = [...document.querySelectorAll('.toc a')];
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id)));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.note-sec').forEach((s) => io.observe(s));
+  </script>
 </body>
-
 </html>

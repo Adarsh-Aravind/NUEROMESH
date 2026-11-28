@@ -1,99 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeuroMesh | Photorealistic 3D Generation</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroMesh · A photograph, then an object</title>
+  <meta name="description" content="NeuroMesh turns a photo, a sentence or a short clip into a 3D model, on your own GPU.">
+  <meta name="theme-color" content="#E6E7E2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/hall.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
+<body class="hall">
+  <a class="skip" href="#copy">Skip to content</a>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
-<body>
-    <!-- Global Overlay & Custom Cursor -->
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <!-- Phone header: the plan folds into a sheet -->
+  <header class="mbar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <span class="mbar__room label" data-room-name>Entrance</span>
+    <button class="mbar__plan" type="button" data-plan-toggle aria-expanded="false" aria-controls="guide">Floor plan</button>
+  </header>
 
-    <!-- Brutal Navigation -->
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
+  <!-- The map is the navigation -->
+  <aside class="guide" id="guide" aria-label="Floor plan" data-open="false">
+    <a class="wordmark guide__mark" href="index.html">Neuro<i>Mesh</i></a>
+    <p class="guide__sub">A collection of generated forms</p>
+
+    <svg class="plan" viewBox="0 0 80 204" aria-hidden="true">
+      <rect x="8" y="8" width="64" height="188" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+      <line x1="31" y1="9.5" x2="49" y2="9.5" stroke="var(--ink)" stroke-width="2.5"/>
+      <g fill="currentColor" fill-opacity=".22">
+        <rect x="17" y="110" width="7" height="7"/>
+        <rect x="55" y="118" width="9" height="8"/>
+        <rect x="18" y="146" width="7" height="7"/>
+        <rect x="56" y="153" width="7" height="7"/>
+        <rect x="16" y="60" width="6" height="6"/><rect x="16" y="73" width="6" height="6"/><rect x="16" y="86" width="6" height="6"/>
+        <rect x="36" y="32" width="8" height="8"/>
+      </g>
+      <line data-plan-ray x1="40" y1="190" x2="40" y2="176" stroke="var(--accent)" stroke-width="1.5"/>
+      <circle data-plan-dot cx="40" cy="190" r="3.2" fill="var(--accent)"/>
+    </svg>
+
+    <nav aria-label="Rooms">
+      <ol class="rooms">
+        <li><a href="#copy" data-room="0" data-name="Entrance">Entrance</a></li>
+        <li><a href="#workshop" data-room="1" data-name="Workshop">Workshop</a></li>
+        <li><a href="#dark" data-room="2" data-name="Dark room">Dark room</a></li>
+        <li><a href="#specimen" data-room="3" data-name="Specimen 014">Specimen 014</a></li>
+        <li><a href="#inputs" data-room="4" data-name="Three ways in">Three ways in</a></li>
+        <li><a href="#glass" data-room="5" data-name="Under glass">Under glass</a></li>
+      </ol>
     </nav>
 
-    <!-- Scroll Skew Content Wrapper handled by Swup -->
-    <div id="scroll-content">
-        <!-- Hero Section -->
-        <section class="hero-brutal">
-            <!-- 3D Grid Background -->
-            <div class="cyber-grid"></div>
-
-            <div class="hero-title-container">
-                <h1>
-                    <div class="word">NEURO</div><br>
-                    <div class="word">MESH</div>
-                </h1>
-            </div>
-
-            <div class="tape-wrapper">
-                <div class="tape-text">
-                    NEUROMESH ✦ PHOTOREALISTIC 3D ✦ INTERACTIVE GENERATION ✦ NEUROMESH ✦ PHOTOREALISTIC 3D ✦
-                    INTERACTIVE
-                    GENERATION ✦
-                </div>
-            </div>
-        </section>
-
-        <!-- Dynamic Content Sections -->
-        <section class="section-dark brutal-section">
-            <p class="big-text">
-                WE BUILD <span>3D EXPERIENCES</span> THAT DEFY GRAVITY. NO TEMPLATES. NO LIMITS. JUST <span>PURE
-                    AI</span> AND <span>RAW AESTHETICS</span>.
-            </p>
-        </section>
-
-        <section class="section-dark brutal-section" style="justify-content: flex-end; text-align: right;">
-            <p class="big-text">
-                GENERATION<br>
-                <span>REDEFINED</span>
-            </p>
-        </section>
-
-        <!-- Footer -->
-        <footer
-            style="height: 40vh; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; flex-direction: column;">
-            <h2 style="font-family: 'Syncopate'; font-size: 3rem; margin-bottom:1rem;"><a href="index.html"
-                    style="color: inherit; text-decoration: none;">NEUROMESH</a></h2>
-            <p>© 2026 Final Year Project</p>
-        </footer>
-        </footer>
+    <div class="guide__wings">
+      <p class="label">Other wings</p>
+      <ul>
+        <li><a href="about.html">Catalogue</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="members.html">Team</a></li>
+      </ul>
     </div>
+    <a class="btn btn--block" href="generate.html">Start generating</a>
+  </aside>
 
-    <!-- Animation & Transition Logic -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/liquid-transition.js"></script>
+  <main id="copy" class="copy">
 
-    <!-- Main Logic -->
-    <script src="js/main.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+    <section class="win win--hero" data-win="-1 0.95 0.45" aria-labelledby="h-hero">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="blk">
+        <p class="label label--accent">Catalogue of generated forms</p>
+        <h1 id="h-hero">Every photograph is holding a shape.</h1>
+        <p class="lede">NeuroMesh turns a photo, a sentence or a short clip into a 3D model, on your own GPU.</p>
+        <a class="btn" href="generate.html">Start generating</a>
+      </div>
+    </section>
+
+    <section class="win win--workshop" id="workshop" data-win="1.15 2.45 0.3" aria-labelledby="h-work">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="blk">
+        <h2 id="h-work">By hand, a model is built one vertex at a time.</h2>
+        <p>It takes professional software, hours of patience, and a skill most people never get the chance to learn.</p>
+      </div>
+    </section>
+
+    <section class="win win--dark" id="dark" data-win="2.55 3.85 0.25" aria-label="Specimen 014">
+      <div class="tag">
+        <span class="tag__no label"><span class="cat">No. 014</span> · Photograph</span>
+        <p class="tag__name">Spiral shell</p>
+        <p class="tag__body">One frame, front view, studio light. Nothing else is known about it.</p>
+      </div>
+    </section>
+
+    <section class="win win--cap" id="specimen" data-win="3.72 4.72 0.22">
+      <div class="scrim" aria-hidden="true"></div>
+      <p class="cap">Depth, read from one photograph.</p>
+    </section>
+    <section class="win win--cap" data-win="4.68 5.5 0.22">
+      <div class="scrim" aria-hidden="true"></div>
+      <p class="cap">The side the camera never saw is <em class="ink">inferred</em>.</p>
+    </section>
+    <section class="win win--cap" data-win="5.5 6.12 0.2">
+      <div class="scrim" aria-hidden="true"></div>
+      <p class="cap">Then it closes into a solid mesh, ready to export as .glb.</p>
+    </section>
+    <section class="win win--object" data-win="6.12 6.95 0.22" aria-labelledby="h-object">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="blk">
+        <h2 id="h-object">A photograph, now an object.</h2>
+        <p>That is the whole trick, done with one image on one graphics card. The empty frame stays on the wall.</p>
+      </div>
+    </section>
+
+    <section class="win win--inputs" id="inputs" data-win="6.95 8.2 0.28" aria-labelledby="h-inputs">
+      <div class="scrim" aria-hidden="true"></div>
+      <h2 id="h-inputs" class="blk">Start from whatever you have.</h2>
+      <ul class="exhibits">
+        <li class="tag">
+          <span class="tag__no label"><span class="cat">No. 015</span> · Image to 3D</span>
+          <p class="tag__name">A photograph</p>
+          <p class="tag__body">One clear image of an object. The background is removed for you, then Hunyuan3D reconstructs the shape.</p>
+        </li>
+        <li class="tag">
+          <span class="tag__no label"><span class="cat">No. 016</span> · Text to 3D</span>
+          <p class="tag__name">A sentence</p>
+          <p class="tag__body">Describe the object. SDXL-Turbo draws a reference image first, which is then reconstructed.</p>
+        </li>
+        <li class="tag">
+          <span class="tag__no label"><span class="cat">No. 017</span> · Video to 3D</span>
+          <p class="tag__name">A short clip</p>
+          <p class="tag__body">Frames are sampled and the sharpest one is picked automatically, then reconstructed.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="win win--glass" id="glass" data-win="8.35 99 0.35" aria-labelledby="h-glass">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="blk">
+        <h2 id="h-glass">Nothing leaves the room.</h2>
+        <p>Every model is generated on your own GPU, typically in 15 to 60 seconds. No cloud, no upload, no account.</p>
+        <div class="tag tag--cta">
+          <span class="tag__no label"><span class="cat">No. 018</span> · Your object</span>
+          <p class="tag__name">Bring a photograph, a sentence or a clip. Leave with a .glb file.</p>
+          <a class="btn btn--block" href="generate.html">Start generating</a>
+        </div>
+        <p class="fine">A final-year project. Read the <a href="research.html">research notes</a>, or <a href="members.html">meet the team</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="spacer" data-spacer aria-hidden="true"></div>
+
+  <script src="js/site.js"></script>
+  <script type="module" src="js/hall.js"></script>
 </body>
-
 </html>
