@@ -1,0 +1,149 @@
+/* The Specimen Hall: one fixed world, a fixed copy layer, one spacer. */
+.hall { --rail: 236px; --dim: 0; background: #E6E7E2; }
+
+#world {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh;
+  display: block; z-index: 0; background: #E6E7E2;
+}
+.spacer { position: relative; z-index: -1; width: 1px; }
+
+/* ----------------------------------------------------------- the guide -- */
+.guide {
+  position: fixed; z-index: 60; left: 0; top: 0; bottom: 0; width: var(--rail);
+  display: flex; flex-direction: column; gap: var(--s-5);
+  padding: var(--s-5) var(--s-5) var(--s-5);
+  background: color-mix(in oklab, #ECEDE8 84%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+  border-right: 1px solid var(--hair);
+  color: var(--ink);
+}
+.guide__mark { font-size: 1.55rem; }
+.guide__sub { font-size: var(--t-xs); color: var(--ink-soft); margin-top: calc(-1 * var(--s-4)); }
+.plan { width: 84px; height: auto; color: var(--ink); margin: var(--s-2) 0 0; }
+.rooms { list-style: none; margin: 0; padding: 0; counter-reset: room; display: grid; gap: 2px; }
+.rooms a {
+  display: flex; gap: .7em; align-items: baseline; padding: .32rem 0; text-decoration: none;
+  font-size: var(--t-sm); color: var(--ink-soft);
+  transition: color var(--d-fast) var(--ease), transform var(--d-fast) var(--ease);
+}
+.rooms a::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; transform: translateY(-1px); flex: none; transition: background-color var(--d-fast) var(--ease); }
+.rooms a:hover { color: var(--ink); }
+.rooms a[aria-current="true"] { color: var(--ink); font-weight: 500; }
+.rooms a[aria-current="true"]::before { background: var(--accent); border-color: var(--accent); }
+.guide__wings { margin-top: auto; }
+.guide__wings ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: grid; gap: .2rem; }
+.guide__wings a { font-size: var(--t-sm); text-decoration: none; color: var(--ink-soft); }
+.guide__wings a:hover { color: var(--ink); text-decoration: underline; }
+
+.mbar { display: none; }
+
+/* ------------------------------------------------------ the copy layer -- */
+.copy { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.win {
+  position: absolute; opacity: 0; visibility: hidden; will-change: opacity, transform;
+  left: calc(var(--rail) + var(--gutter)); max-width: min(38rem, 44vw);
+}
+.win .scrim {
+  position: absolute; inset: -18% -22% -22% -14%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, #ECEDE8 90%, transparent) 0%, color-mix(in oklab, #ECEDE8 70%, transparent) 55%, transparent 100%);
+}
+.blk > * + * { margin-top: var(--s-5); }
+.blk p { color: var(--ink-soft); font-size: var(--t-lg); line-height: 1.5; max-width: 40ch; }
+.blk h2 { max-width: 16ch; }
+
+.win--hero { bottom: 13vh; max-width: min(44rem, 52vw); }
+.win--hero h1 { font-size: clamp(2.8rem, 1.6rem + 4.4vw, 5.6rem); max-width: 12ch; margin-top: var(--s-4); }
+.win--hero .lede { margin-top: var(--s-5); max-width: 34ch; color: var(--ink); opacity: .78; }
+.win--hero .btn { margin-top: var(--s-6); min-height: 50px; padding: 0 1.5rem; font-size: var(--t-base); }
+
+.win--workshop { top: 26vh; }
+.win--workshop .blk p { max-width: 32ch; }
+
+.win--dark { left: auto; right: max(var(--gutter), 7vw); top: 34vh; }
+.win--dark .tag { max-width: 26ch; }
+
+.win--cap { bottom: 12vh; max-width: min(30rem, 40vw); }
+.cap { font-family: var(--f-display); font-size: var(--t-2xl); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance;
+  color: var(--ink); text-shadow: 0 1px 0 color-mix(in oklab, #ECEDE8 60%, transparent); }
+.cap .ink { color: var(--accent); }
+
+.win--object { top: 22vh; }
+
+.win--inputs { top: 9vh; bottom: 6vh; right: var(--gutter); max-width: none; display: flex; flex-direction: column; justify-content: space-between; }
+.win--inputs h2 { max-width: 18ch; }
+.win--inputs .scrim { inset: -8% 40% 40% -10%; }
+.exhibits { list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.exhibits .tag { max-width: none; }
+.exhibits .tag:nth-child(2) { transform: translateY(-14px); }
+
+.win--glass { left: auto; right: var(--gutter); top: 20vh; max-width: 30rem; }
+.win--glass h2 { max-width: 12ch; }
+.tag--cta { max-width: 26rem; margin-top: var(--s-6) !important; box-shadow: var(--e3), inset 0 1px 0 #fff; }
+.tag--cta .tag__name { margin-bottom: var(--s-4); }
+.fine { font-size: var(--t-sm) !important; color: var(--ink-soft); }
+.fine a { color: var(--ink); }
+
+/* --------------------------------------------------------- the phone -- */
+@media (max-width: 820px) {
+  .hall { --rail: 0px; }
+  .mbar {
+    display: flex; align-items: center; gap: var(--s-3);
+    position: fixed; z-index: 70; top: 0; left: 0; right: 0; padding: .6rem var(--gutter);
+    background: color-mix(in oklab, #ECEDE8 86%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .mbar__room { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mbar__plan { min-height: 40px; padding: 0 .85rem; border-radius: var(--r); border: 1px solid var(--hair-strong); background: transparent; font-size: var(--t-sm); cursor: pointer; }
+  .guide {
+    top: 57px; bottom: auto; width: 100%; max-height: calc(100svh - 57px); overflow: auto;
+    border-right: 0; border-bottom: 1px solid var(--hair); box-shadow: var(--e3);
+    display: grid; grid-template-columns: 84px 1fr; gap: var(--s-4) var(--s-5); align-items: start;
+    transform: translateY(-8px); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease), visibility 0s linear var(--d-base);
+  }
+  .guide[data-open="true"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .guide__mark, .guide__sub { display: none; }
+  .plan { grid-row: span 2; margin: 0; }
+  .rooms a { padding: .55rem 0; font-size: var(--t-base); }
+  .guide__wings { margin: 0; }
+  .guide__wings ul { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+  .guide .btn { grid-column: 1 / -1; }
+
+  .win { left: var(--gutter); right: var(--gutter); max-width: none; top: auto; bottom: max(4vh, 20px); }
+  .win .scrim { inset: -40% -30% -30% -30%; background: linear-gradient(to top, color-mix(in oklab, #ECEDE8 94%, transparent) 40%, color-mix(in oklab, #ECEDE8 65%, transparent) 70%, transparent); }
+  .win--hero h1 { font-size: clamp(2.3rem, 9.6vw, 3.2rem); }
+  .win--hero .lede { font-size: var(--t-base); }
+  .blk p { font-size: var(--t-base); }
+  .win--dark { right: var(--gutter); left: auto; top: auto; bottom: 6vh; }
+  .win--cap { max-width: none; }
+  .cap { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+  .win--object, .win--workshop { top: auto; }
+  .win--inputs { top: 68px; bottom: 2vh; }
+  .win--inputs h2 { font-size: var(--t-xl); }
+  .win--inputs .scrim { inset: -80px -30px auto -30px; height: 200px; background: linear-gradient(to bottom, color-mix(in oklab, #ECEDE8 94%, transparent) 55%, transparent); }
+  .exhibits { grid-template-columns: 1fr; gap: var(--s-2); }
+  .exhibits .tag { padding: .6rem .8rem; display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; align-items: baseline; }
+  .exhibits .tag:nth-child(2) { transform: none; }
+  .exhibits .tag__no { grid-row: span 2; margin: 0; }
+  .exhibits .tag__name { font-size: var(--t-base); margin: 0; }
+  .exhibits .tag__body { display: none; }
+  .win--glass { top: auto; bottom: 3vh; }
+  .win--glass h2 { font-size: var(--t-xl); }
+  .win--glass .blk > * + * { margin-top: var(--s-3); }
+  .tag--cta { padding: var(--s-3) var(--s-4) var(--s-4); }
+  .tag--cta .tag__name { font-size: var(--t-base); }
+}
+@media (max-width: 820px) and (max-height: 700px) {
+  .win--glass .blk > p:first-of-type { display: none; }
+}
+
+/* ---------------------------------------- no WebGL: a plain catalogue -- */
+.no-gl #world, .no-gl .spacer { display: none; }
+.no-gl .copy { position: static; pointer-events: auto; padding: var(--s-9) var(--gutter) var(--s-9) calc(var(--rail) + var(--gutter)); display: grid; gap: var(--s-9); }
+.no-gl .win, .no-gl .exhibits, .no-gl .win--glass { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; max-width: 46rem; pointer-events: auto !important; }
+.no-gl .exhibits { margin-top: var(--s-6); grid-template-columns: 1fr; }
+.no-gl .exhibits .tag__body { display: block; }
+.no-gl .scrim { display: none; }
+@media (max-width: 820px) { .no-gl .copy { padding-top: 90px; } }

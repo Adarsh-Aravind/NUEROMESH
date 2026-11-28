@@ -21,7 +21,8 @@ Full steps are in [INSTALL.md](./INSTALL.md) and [HUNYUAN3D_SETUP.md](./HUNYUAN3
 ```powershell
 # 1. Backend + AI
 cd backend
-setup_gpu_overnight.bat          # venv310 + deps + PyTorch nightly (CUDA 12.8)
+setup_gpu.bat          # venv (Python 3.10) + PyTorch cu128 + deps + Hunyuan3D 2.1 code
+download_models.bat    # all model weights, one time (~25 GB download)
 #   then install Hunyuan3D  -> see HUNYUAN3D_SETUP.md
 
 # 2. Frontend needs no install (static site)
@@ -37,8 +38,7 @@ setup_gpu_overnight.bat          # venv310 + deps + PyTorch nightly (CUDA 12.8)
 **Terminal 1 — Backend**
 ```powershell
 cd backend
-.\venv310\Scripts\activate
-python server.py
+run_server.bat
 ```
 Wait for `Uvicorn running on http://127.0.0.1:8000` and `GPU available: True`.
 
@@ -54,7 +54,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 ## Features & How to Demo
 
 ### 1. Text-to-3D
-Type a prompt (e.g. *"A wooden chair"*) and generate. Under the hood: SDXL-Turbo renders a reference image, then Hunyuan3D reconstructs the mesh. Takes up to ~1 minute the first time.
+Type a prompt (e.g. *"A wooden chair"*) and generate. Under the hood: FLUX.2 klein renders a reference image, then Hunyuan3D 2.1 reconstructs the mesh. Takes up to ~1 minute the first time.
 
 ### 2. Image-to-3D
 Drag & drop a photo (JPG/PNG) of a single clear object. The background is removed automatically and the object is reconstructed.
@@ -63,7 +63,7 @@ Drag & drop a photo (JPG/PNG) of a single clear object. The background is remove
 Drag a short `.mp4`. The **backend** samples frames and automatically picks the **sharpest** one, then reconstructs it. *(This is smart single-frame reconstruction — not multi-view photogrammetry.)*
 
 ### 4. AI Texture Generation
-In the Material panel, type a texture prompt (e.g. *"Rusty metal"*). SDXL-Turbo generates a seamless texture image you can apply to the model.
+In the Material panel, type a texture prompt (e.g. *"Rusty metal"*). FLUX.2 klein generates a seamless texture image you can apply to the model.
 
 ### 5. Manual Material Editing
 Use the color swatches / picker and the roughness & metalness controls to adjust the look live in the viewer.
@@ -73,7 +73,7 @@ Use the color swatches / picker and the roughness & metalness controls to adjust
 ## Troubleshooting
 
 *   **"Failed to fetch"** — the backend (Terminal 1) isn't running.
-*   **CUDA out of memory** — restart `python server.py`; keep the default `Hunyuan3D-2mini` model and CPU offload on.
+*   **CUDA out of memory** — restart `python server.py`; or set `NEUROMESH_OCTREE_RESOLUTION=256`.
 *   **Port busy** — `taskkill /F /IM python.exe /T` in an Admin terminal.
 *   **Hunyuan3D won't install** — see HUNYUAN3D_SETUP.md, or switch to the Shap-E fallback for the demo.
 

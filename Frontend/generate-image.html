@@ -1,159 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Generator | NeuroMesh</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/generate.css">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="js/liquid-transition.js"></script>
-    <!-- Specific page styles now handled strictly via generate.css -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image or video to 3D · NeuroMesh</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/bench.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <header class="bar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="bar__nav" id="nav">
+      <li><a href="generate.html">All inputs</a></li>
+      <li><a href="generate-image.html" aria-current="page">Image or video</a></li>
+      <li><a href="generate-text.html">Text</a></li>
+      <li><a href="index.html">Hall</a></li>
+    </ul>
+    <span class="engine" data-engine>Checking the engine…</span>
+  </header>
 
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
-    </nav>
+  <main id="main" class="bench">
+    <section class="panel" aria-labelledby="h-bench">
+      <div>
+        <p class="label label--accent">Image or video to 3D</p>
+        <h1 id="h-bench" style="margin-top: var(--s-3);">Put an object on the bench.</h1>
+      </div>
+      <p>One clear photo of a single object works best. For a short clip, the sharpest frame is used.</p>
 
-    <!-- Layout Structure -->
-    <div id="scroll-content" class="generate-content" style="position: relative; z-index: 10;">
-        <div class="demo-layout">
-            <!-- Controls Sidebar -->
-            <div class="glass-card control-panel gs-reveal">
-                <h2 style="font-size: 1.5rem; margin-bottom: 1rem; font-family:'Syncopate';">MODEL GENERATOR</h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
-                    Upload a reference image or short video clip. The neural engine will synthesize a 3D model and
-                    generate a descriptive prompt.
-                </p>
+      <div class="upload-area" id="drop-zone" role="button" tabindex="0" aria-label="Choose a photo or video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <h3>Drop a photo or clip here</h3>
+        <p>or click to choose a file</p>
+        <input type="file" id="file-input" hidden accept="image/*,video/*">
+      </div>
 
-                <div class="upload-area magnetic" id="drop-zone" style="margin-bottom: 2.5rem;">
-                    <i data-lucide="upload-cloud"
-                        style="width: 48px; height: 48px; color: var(--accent); margin-bottom: 1rem;"></i>
-                    <h3 style="margin-bottom: 0.5rem; font-family:'Space Grotesk';">DRAG & DROP MEDIA</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">or click to browse files</p>
-                    <input type="file" id="file-input" style="display: none;" accept="image/*,video/*">
-                </div>
+      <div class="actions">
+        <button class="btn btn--block" id="btn-generate" disabled>Start generating</button>
+        <button class="btn btn--ghost btn--block" id="btn-download" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M5 20h14"/></svg>
+          <span>Download .glb</span>
+        </button>
+      </div>
 
-                <!-- TEXT PROMPT MODE -->
-                <div class="input-mode" id="mode-text" style="display: none;">
-                    <div class="prompt-wrapper" style="margin-bottom: 2rem; position: relative;">
-                        <div class="prompt-header"
-                            style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem;">
-                            <i data-lucide="terminal-square"
-                                style="width: 20px; height: 20px; color: var(--accent);"></i>
-                            <h3
-                                style="font-family:'Space Grotesk'; font-size: 1rem; color: #fff; letter-spacing: 2px; margin: 0;">
-                                ENTER NEURAL SEQUENCE</h3>
-                            <div class="pulse-dot"></div>
-                        </div>
-                        <div class="input-container">
-                            <textarea id="prompt-input" class="cyber-input"
-                                placeholder="Describe your generated asset: e.g., 'A biomorphic cyber-chassis with neon highlights'"></textarea>
-                            <div class="cyber-scanner"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="btn btn-primary magnetic" id="btn-generate"
-                    style="width: 100%; justify-content: center; margin-bottom: 1rem;" disabled>
-                    <span>START GENERATION</span>
-                </button>
-
-                <button class="btn btn-primary magnetic" id="btn-download"
-                    style="width: 100%; justify-content: center; background: transparent; border: 1px solid var(--secondary); color: var(--secondary); box-shadow: none;"
-                    disabled>
-                    <i data-lucide="download" style="width: 18px; height: 18px;"></i>
-                    <span style="font-family: 'Syncopate', sans-serif; font-size: 0.8rem; letter-spacing: 1px;">DOWNLOAD
-                        .GLB</span>
-                </button>
-
-                <!-- Color Mod Controls -->
-                <div class="color-controls" id="color-controls">
-                    <h3
-                        style="font-size: 1.2rem; margin-bottom: 0.5rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem; font-family:'Space Grotesk';">
-                        MODIFY ASSET COLOR</h3>
-
-                    <div class="color-swatch-wrapper">
-                        <div class="color-swatch magnetic active" style="background: #ffffff;" data-color="#ffffff">
-                        </div>
-                        <div class="color-swatch magnetic" style="background: #00ff44;" data-color="#00ff44"></div>
-                        <div class="color-swatch magnetic" style="background: #ff00ff;" data-color="#ff00ff"></div>
-                        <div class="color-swatch magnetic" style="background: #ff3333;" data-color="#ff3333"></div>
-                        <div class="color-swatch magnetic" style="background: #ccff00;" data-color="#ccff00"></div>
-                    </div>
-
-                    <div class="custom-color-container" style="margin-top: 1rem;">
-                        <label>Custom Hex</label>
-                        <input type="color" id="custom-color" class="custom-color-picker" value="#ffffff">
-                    </div>
-
-                    <div class="prompt-box" id="generated-prompt"></div>
-                </div>
-            </div>
-
-            <!-- Viewer Area -->
-            <div class="glass-card"
-                style="padding: 0; height: 100%; min-height: 500px; display: flex; align-items: center; justify-content: center;">
-                <div id="empty-state" style="text-align: center; color: var(--text-muted);">
-                    <i data-lucide="box" style="width: 64px; height: 64px; opacity: 0.2; margin-bottom: 1rem;"></i>
-                    <p>3D WORKSPACE READY</p>
-                </div>
-
-                <div class="viewer-container" id="viewer-container">
-                    <div class="generate-overlay" id="loading-overlay">
-                        <div class="tech-loader">
-                            <div class="tech-loader-ring"></div>
-                        </div>
-                        <h3 style="color: var(--accent); font-family: 'Space Grotesk'; letter-spacing: 1px;">
-                            SYNTHESIZING TOPOLOGY...</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;" id="loading-text">
-                            Extracting features</p>
-                    </div>
-                    <div id="model-canvas" style="width: 100%; height: 100%; cursor: none;"></div>
-                </div>
-            </div>
+      <div class="color-controls" id="color-controls">
+        <h2>Material colour</h2>
+        <div class="color-swatch-wrapper">
+          <button class="color-swatch active" style="background:#EFE6D6" data-color="#EFE6D6" aria-label="Bone"></button>
+          <button class="color-swatch" style="background:#2340C4" data-color="#2340C4" aria-label="Cobalt"></button>
+          <button class="color-swatch" style="background:#9B5A34" data-color="#9B5A34" aria-label="Sienna"></button>
+          <button class="color-swatch" style="background:#8FA58A" data-color="#8FA58A" aria-label="Sage"></button>
+          <button class="color-swatch" style="background:#24272C" data-color="#24272C" aria-label="Graphite"></button>
         </div>
-    </div>
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/liquid-transition.js"></script>
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script src="js/main.js"></script>
-    <script type="module" src="js/generator-image-v2.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
-</body>
+        <label class="custom-color-container">Any colour <input type="color" id="custom-color" class="custom-color-picker" value="#efe6d6"></label>
+        <div class="prompt-box" id="generated-prompt"></div>
+      </div>
+    </section>
 
+    <section class="stage" aria-label="3D viewer">
+      <div id="empty-state">
+        <div class="frame-empty" aria-hidden="true"></div>
+        <p>The bench is empty. Your model appears here, and you can drag to turn it.</p>
+      </div>
+      <div class="viewer-container" id="viewer-container">
+        <div class="generate-overlay" id="loading-overlay" role="status" aria-live="polite">
+          <div class="tech-loader"><div class="tech-loader-ring"></div></div>
+          <h3>Reconstructing the shape</h3>
+          <p id="loading-text">Reading the photograph</p>
+        </div>
+        <div id="model-canvas"></div>
+      </div>
+      <span class="stage__hint">Drag to turn · scroll to zoom</span>
+    </section>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/engine-status.js"></script>
+  <script type="module" src="js/generator-image-v2.js"></script>
+</body>
 </html>

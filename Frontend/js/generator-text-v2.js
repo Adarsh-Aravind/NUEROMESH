@@ -27,10 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const hasText = promptInput && promptInput.value.trim().length > 0;
         if (hasText) {
             btnGenerate.disabled = false;
-            btnGenerate.innerText = "Start Generation";
+            btnGenerate.innerText = "Start generating";
         } else {
             btnGenerate.disabled = true;
-            btnGenerate.innerText = "START GENERATION";
+            btnGenerate.innerText = "Start generating";
         }
     }
 
@@ -52,16 +52,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btnGenerate.disabled = true;
         if (btnDownload) {
             btnDownload.disabled = true;
-            btnDownload.style.background = "transparent";
-            btnDownload.style.color = "var(--secondary)";
-            btnDownload.style.boxShadow = "none";
-            btnDownload.style.borderColor = "var(--secondary)";
-            btnDownload.innerHTML = `<i data-lucide="download" style="width: 18px; height: 18px;"></i><span style="font-family: 'Syncopate', sans-serif; font-size: 0.8rem; letter-spacing: 1px; margin-left: 0.5rem;">DOWNLOAD .GLB</span>`;
-            if (window.lucide) window.lucide.createIcons();
+            btnDownload.dataset.ready = "false";
+            btnDownload.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4"/><path d="M5 20h14"/></svg><span>Download .glb</span>`;
         }
         colorControls.style.display = 'none';
 
-        loadingText.innerText = "Synthesizing 3D geometry (Hunyuan3D)... this can take up to a minute.";
+        loadingOverlay.classList.remove('is-error');
+        loadingText.innerText = "Reconstructing with Hunyuan3D. This can take up to a minute.";
         if (window.showToast) window.showToast("Initiating neural network generation...", "info");
 
         try {
@@ -83,12 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
             finishGeneration(modelUrl, promptText);
         } catch (err) {
             console.error(err);
-            loadingText.innerText = "ERROR IN GENERATION (Backend Down?)";
+            loadingText.innerText = "Generation failed. Is the backend running?";
             if (window.showToast) window.showToast("Model generation failed: " + err.message, "error");
-            loadingOverlay.style.background = 'rgba(255, 0, 0, 0.2)';
+            loadingOverlay.classList.add('is-error');
             setTimeout(() => {
                 loadingOverlay.style.display = 'none';
-                loadingOverlay.style.background = 'rgba(10, 10, 10, 0.8)';
+                loadingOverlay.classList.remove('is-error');
                 emptyState.style.display = 'flex';
                 viewerContainer.style.display = 'none';
                 evaluateButtonState();
@@ -102,16 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
         colorControls.style.display = 'block';
 
         generatedPrompt.style.display = "block";
-        generatedPrompt.innerHTML = `> PROMPT SUCCEEDED:<br><br>"${promptText}"`;
+        generatedPrompt.innerHTML = '<b>Prompt</b><q></q>';
+        generatedPrompt.querySelector('q').textContent = promptText;
 
-        btnGenerate.innerText = "Model Generated";
+        btnGenerate.innerText = "Model ready";
 
         if (btnDownload) {
             btnDownload.disabled = false;
-            btnDownload.style.background = "var(--secondary)";
-            btnDownload.style.color = "#000";
-            btnDownload.style.boxShadow = "0 0 15px rgba(0, 243, 255, 0.3)";
-            btnDownload.style.borderColor = "transparent";
+            btnDownload.dataset.ready = "true";
         }
 
         initThreeJSViewer(modelUrl);
@@ -157,17 +152,17 @@ document.addEventListener('DOMContentLoaded', () => {
         dirLight.position.set(5, 10, 5);
         scene.add(dirLight);
 
-        const fillLight = new THREE.DirectionalLight(0xbc13fe, 1.5); // Stronger purple fill
+        const fillLight = new THREE.DirectionalLight(0xdfe6ff, 0.8); // cool fill
         fillLight.position.set(-5, 0, -5);
         scene.add(fillLight);
 
-        const rimLight = new THREE.DirectionalLight(0x00f3ff, 2.0); // Stronger cyan rim
+        const rimLight = new THREE.DirectionalLight(0xfff1e0, 1.2); // warm rim
         rimLight.position.set(0, -5, 5);
         scene.add(rimLight);
 
         // The material we want the user to change colors of
         mainModelMaterial = new THREE.MeshStandardMaterial({
-            color: 0xffffff, // Default color
+            color: 0xefe6d6, // Default color (bone, matches the active swatch)
             roughness: 0.1,  // VERY LOW for high gloss/reflection
             metalness: 0.8,  // High metalness to reflect the environment fully
             envMapIntensity: 2.0, // Strong environmental reflections
@@ -202,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (meshCount === 0 || !isFinite(maxDim) || maxDim === 0) {
                 console.error("Model has no renderable geometry (empty or invalid bounds).");
                 if (window.showToast) window.showToast("Model rendered empty (no geometry). Check backend output.", "error");
-                if (loadingText) loadingText.innerText = "MODEL EMPTY (see console)";
+                if (loadingText) loadingText.innerText = "The model came back empty (see console).";
                 loadingOverlay.style.display = 'flex';
                 return;
             }
@@ -217,9 +212,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }, undefined, (error) => {
             console.error("Error loading GLTF:", error);
             if (window.showToast) window.showToast("Failed to render 3D model (invalid GLB). Check console (F12).", "error");
-            if (loadingText) loadingText.innerText = "MODEL RENDER FAILED (see console)";
+            if (loadingText) loadingText.innerText = "The model could not be displayed (see console).";
             loadingOverlay.style.display = 'flex';
-            loadingOverlay.style.background = 'rgba(255, 0, 0, 0.2)';
+            loadingOverlay.classList.add('is-error');
         });
 
         // Animate
@@ -252,14 +247,14 @@ document.addEventListener('DOMContentLoaded', () => {
         swatch.addEventListener('click', (e) => {
             // Update active state
             swatches.forEach(s => s.classList.remove('active'));
-            e.target.classList.add('active');
+            swatch.classList.add('active');
 
             // Apply color
-            const color = e.target.getAttribute('data-color');
+            const color = swatch.getAttribute('data-color');
             changeModelColor(color);
 
             // Sync custom input
-            customColorInput.value = color;
+            customColorInput.value = color.toLowerCase();
         });
     });
 
@@ -274,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnDownload.addEventListener('click', () => {
             if (!currentMesh) return;
             // Provide feedback
-            btnDownload.innerText = "EXPORTING...";
+            btnDownload.querySelector('span').textContent = "Exporting…";
             const exporter = new GLTFExporter();
             exporter.parse(
                 currentMesh,
@@ -289,11 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     link.click();
                     document.body.removeChild(link);
                     URL.revokeObjectURL(url);
-                    btnDownload.innerText = "DOWNLOAD .GLB";
+                    btnDownload.querySelector('span').textContent = "Download .glb";
                 },
                 function (error) {
                     console.error('An error happened during parsing', error);
-                    btnDownload.innerText = "ERROR EXPORTING";
+                    btnDownload.querySelector('span').textContent = "Export failed";
                 },
                 { binary: true }
             );

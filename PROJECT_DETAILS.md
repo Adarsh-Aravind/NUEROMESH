@@ -27,10 +27,10 @@ The system is a **client–server** application.
 *   **Framework**: FastAPI + Uvicorn. Chosen for speed and clean typing. Heavy inference runs in a thread pool so the event loop stays responsive, and a GPU lock serialises requests to protect VRAM.
 *   **Models** (all free / open, lazily loaded):
     *   **Hunyuan3D (Tencent)** — image-to-3D reconstruction producing watertight, higher-quality geometry than earlier implicit-function methods.
-    *   **SDXL-Turbo (Stability AI)** — few-step diffusion used for texture generation *and* the text→image stage of text-to-3D.
+    *   **FLUX.2 [klein] 4B (Black Forest Labs, Apache-2.0)**, quantised to 4-bit NF4: 4-step text→image, used for texture generation *and* the text→image stage of text-to-3D. SDXL-Turbo remains as a lighter option.
     *   **BiRefNet** (via `rembg`) — background removal to isolate the subject before reconstruction (with a `u2net` fallback).
     *   **OpenCV** — video frame sampling and sharpness scoring.
-*   **Compute**: PyTorch with CUDA. Developed against a PyTorch **nightly** build (CUDA 12.8) for RTX 50-series (Blackwell) support.
+*   **Compute**: PyTorch with CUDA. Stable PyTorch builds for CUDA 12.8 support RTX 50-series (Blackwell); developed on PyTorch 2.11 + cu128 and Python 3.10.
 
 ### C. Fallback engine
 The backend ships with a selectable **Shap-E** engine (`ENGINE="shape"`). It is lower quality but has no heavy install, so the server still boots and demos even before the Hunyuan3D setup is complete.
@@ -41,7 +41,7 @@ The backend ships with a selectable **Shap-E** engine (`ENGINE="shape"`). It is 
 
 ### Text-to-3D
 ```
-prompt ──▶ SDXL-Turbo (text→image) ──▶ BiRefNet (isolate subject) ──▶ Hunyuan3D (image→3D) ──▶ .glb
+prompt ──▶ FLUX.2 klein (text→image) ──▶ BiRefNet (isolate subject) ──▶ Hunyuan3D (image→3D) ──▶ .glb
 ```
 Rendering the prompt to an image first, then reconstructing it, produces far cleaner geometry than direct text-to-3D.
 

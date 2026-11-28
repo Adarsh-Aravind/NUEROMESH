@@ -1,125 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generate 3D | NeuroMesh</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/generate.css">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="js/liquid-transition.js"></script>
-    <!-- Specific page styles now handled strictly via generate.css -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start generating · NeuroMesh</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/bench.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <header class="bar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="bar__nav" id="nav">
+      <li><a href="index.html">Hall</a></li>
+      <li><a href="about.html">Catalogue</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="members.html">Team</a></li>
+    </ul>
+    <span class="engine" data-engine>Checking the engine…</span>
+  </header>
 
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
-    </nav>
-
-    <!-- Layout Structure -->
-    <div id="scroll-content" class="generate-content"
-        style="position: relative; z-index: 10; min-height: 100vh; padding-top: 120px; display: flex; align-items: center; justify-content: center; padding-bottom: 4rem;">
-        <div class="portal-container gs-reveal" style="max-width: 1000px; width: 100%; margin: 0 auto; padding: 2rem;">
-
-            <div style="text-align: center; margin-bottom: 4rem;">
-                <h1
-                    style="font-family: 'Syncopate', sans-serif; font-size: 3rem; letter-spacing: 2px; margin-bottom: 1rem; color: #fff;">
-                    SELECT DEMO MODULE</h1>
-                <p
-                    style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.6;">
-                    Initialize your neural synthesis engine. Choose between our flagship Image-to-3D pipeline or our
-                    experimental Text-to-3D sequence generator.
-                </p>
-            </div>
-
-            <div class="portal-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                <!-- 3D GENERATOR CARD -->
-                <a href="generate-image.html" class="portal-card magnetic" style="text-decoration: none;">
-                    <div class="portal-card-inner">
-                        <div class="card-icon-wrapper" style="margin-bottom: 2rem;">
-                            <i data-lucide="box" style="width: 64px; height: 64px; color: var(--accent);"></i>
-                        </div>
-                        <h2
-                            style="font-family: 'Syncopate', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; color: #fff;">
-                            3D GENERATOR</h2>
-                        <p
-                            style="color: #888; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; min-height: 80px;">
-                            Upload reference images or video frames. The engine will instantly synthesize a highly
-                            structured 3D topology and automated prompt.
-                        </p>
-                        <div class="portal-card-footer"
-                            style="display: flex; align-items: center; gap: 1rem; color: var(--accent); font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.9rem;">
-                            <span>INITIALIZE CORE</span>
-                            <i data-lucide="arrow-right" style="width: 20px; height: 20px;"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- TEXT TO 3D CARD -->
-                <a href="generate-text.html" class="portal-card magnetic" style="text-decoration: none;">
-                    <div class="portal-card-inner">
-                        <div class="card-icon-wrapper" style="margin-bottom: 2rem;">
-                            <i data-lucide="terminal-square"
-                                style="width: 64px; height: 64px; color: var(--secondary);"></i>
-                        </div>
-                        <h2
-                            style="font-family: 'Syncopate', sans-serif; font-size: 1.8rem; margin-bottom: 1rem; color: #fff;">
-                            TEXT TO 3D</h2>
-                        <p
-                            style="color: #888; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; min-height: 80px;">
-                            Provide a descriptive neural sequence. Our LLM-driven backend will hallucinate geometric
-                            structures directly from your semantic parameters.
-                        </p>
-                        <div class="portal-card-footer secondary-theme"
-                            style="display: flex; align-items: center; gap: 1rem; color: var(--secondary); font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 0.9rem;">
-                            <span>INITIALIZE TERMINAL</span>
-                            <i data-lucide="arrow-right" style="width: 20px; height: 20px;"></i>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
+  <main id="main" class="wrap">
+    <section class="plate" style="padding-left: 0; padding-right: 0; padding-bottom: var(--s-6);">
+      <div class="plate__copy">
+        <p class="label label--accent">Start generating</p>
+        <h1>What are you starting from?</h1>
+        <p>Both routes end the same way: a 3D model on the bench, ready to turn, recolour and download as .glb.</p>
+      </div>
+      <div class="plate__stage" data-plate="shell">
+        <div class="tag">
+          <span class="tag__no label"><span class="cat">No. 014</span> · From one photograph</span>
+          <p class="tag__name">Spiral shell</p>
+          <p class="tag__body">The specimen from the hall. Drag to turn it.</p>
         </div>
-    </div>
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="js/liquid-transition.js"></script>
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script src="js/main.js"></script>
-    <script type="module" src="js/generator-logic.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
-</body>
+      </div>
+    </section>
 
+    <div class="ways">
+      <a class="way" href="generate-image.html">
+        <span class="label"><span class="cat">No. 015 + 017</span> · Image or video to 3D</span>
+        <div>
+          <h2>A photograph or a clip</h2>
+          <p style="margin-top: var(--s-3);">Drop in one clear photo of an object, or a short video. For video, the sharpest frame is picked for you.</p>
+        </div>
+        <span class="link-arrow">Open the bench →</span>
+      </a>
+      <a class="way" href="generate-text.html">
+        <span class="label"><span class="cat">No. 016</span> · Text to 3D</span>
+        <div>
+          <h2>A sentence</h2>
+          <p style="margin-top: var(--s-3);">Describe the object. A reference image is drawn first, then reconstructed into a mesh.</p>
+        </div>
+        <span class="link-arrow">Open the bench →</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/engine-status.js"></script>
+  <script type="module">
+    import { mountPlate } from './js/specimens.js';
+    mountPlate(document.querySelector('[data-plate]'), 'shell');
+  </script>
+</body>
 </html>

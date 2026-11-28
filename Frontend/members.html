@@ -1,154 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team | NeuroMesh</title>
-
-    <!-- Fonts from both our global project and the user's specific request -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@700;800&family=Big+Shoulders+Text:wght@400;700&family=Inconsolata:wght@400&display=swap"
-        rel="stylesheet">
-
-    <!-- Global Project Styles (for nav, cursor, noise) -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Members Page Specific Styles -->
-    <link rel="stylesheet" href="css/members.css?v=2">
-    <link rel="stylesheet" href="css/liquid-transition.css">
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team · NeuroMesh</title>
+  <meta name="description" content="The four people who built NeuroMesh.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23ECEDE8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232340C4%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/docs.css">
 </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-<body class="members-page">
+  <header class="bar">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="bar__nav" id="nav">
+      <li><a href="index.html">Hall</a></li>
+      <li><a href="about.html">Catalogue</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="members.html" aria-current="page">Team</a></li>
+    </ul>
+    <a class="btn" href="generate.html">Start generating</a>
+  </header>
 
-    <!-- Global Overlays -->
-    <div class="noise"></div>
-    <div id="cursor"></div>
+  <main id="main" class="wrap">
+    <section style="padding-top: var(--s-9); max-width: 46rem;">
+      <p class="label label--accent">Archive prints</p>
+      <h1 style="margin: var(--s-4) 0 var(--s-5);">The people behind the collection.</h1>
+      <p style="font-size: var(--t-lg); color: var(--ink-soft); max-width: 44ch;">Four developers built NeuroMesh as their final-year project, from the GPU pipeline to the hall you walked through.</p>
+    </section>
 
-    <!-- Brutal Navigation -->
-    <nav class="brutal-nav">
-        <a href="index.html" class="nav-logo magnetic" style="text-decoration: none;">NEUROMESH</a>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="nav-link magnetic" data-text="HOME">HOME</a></li>
-            <li><a href="about.html" class="nav-link magnetic" data-text="ABOUT">ABOUT</a></li>
-            <li><a href="research.html" class="nav-link magnetic" data-text="RESEARCH">RESEARCH</a></li>
-            <li><a href="members.html" class="nav-link magnetic" data-text="TEAM">TEAM</a></li>
-        </ul>
-        <a href="generate.html" style="text-decoration: none;"><button class="cta-btn magnetic"><span>TRY
-                    DEMO</span></button></a>
+    <div class="prints">
+      <figure class="print rv">
+        <div class="print__frame"><img src="assets/adarsh.png" alt="Portrait of Adarsh" width="640" height="640" loading="lazy"></div>
+        <figcaption>
+          <span class="label"><span class="cat">No. 101</span> · Developer</span>
+          <p class="tag__name">Adarsh</p>
+          <p>Profile to come.</p>
+        </figcaption>
+      </figure>
+      <figure class="print rv">
+        <div class="print__frame"><img src="assets/aswin.png" alt="Portrait of Aswin" width="640" height="640" loading="lazy"></div>
+        <figcaption>
+          <span class="label"><span class="cat">No. 102</span> · Developer</span>
+          <p class="tag__name">Aswin</p>
+          <p>Profile to come.</p>
+        </figcaption>
+      </figure>
+      <figure class="print rv">
+        <div class="print__frame"><img src="assets/haris.png" alt="Portrait of Haris" width="640" height="640" loading="lazy"></div>
+        <figcaption>
+          <span class="label"><span class="cat">No. 103</span> · Developer</span>
+          <p class="tag__name">Haris</p>
+          <p>Profile to come.</p>
+        </figcaption>
+      </figure>
+      <figure class="print rv">
+        <div class="print__frame"><img src="assets/febin.png" alt="Portrait of Febin" width="640" height="640" loading="lazy"></div>
+        <figcaption>
+          <span class="label"><span class="cat">No. 104</span> · Developer</span>
+          <p class="tag__name">Febin</p>
+          <p>Profile to come.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="lead-out">
+      <h2>See what the four of them built.</h2>
+      <a class="btn" href="generate.html">Start generating</a>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <a class="wordmark" href="index.html">Neuro<i>Mesh</i></a>
+    <span>A final-year project, 2026.</span>
+    <nav class="colophon__links" aria-label="Footer">
+      <a href="index.html">Hall</a><a href="about.html">Catalogue</a><a href="research.html">Research</a><a href="generate.html">Start generating</a>
     </nav>
+  </footer>
 
-
-    <!-- Specific Content from User Request -->
-    <div class="logo">
-        <!-- Replaced Star Trek logo with simple Neon Text to match project -->
-        <h1
-            style="font-family:'Syncopate', sans-serif; font-size:4rem; color: #00ff44; text-align: center; text-transform:uppercase; letter-spacing: 5px;">
-            THE TEAM</h1>
-    </div>
-
-    <div class="names">
-        <h2>Adarsh</h2>
-        <h2>Aswin</h2>
-        <h2>Haris</h2>
-        <h2>Febin</h2>
-    </div>
-
-    <div class="wrapper">
-        <!-- Member 1: Adarsh -->
-        <div class="character">
-            <img src="assets/adarsh.png?v=2"
-                style="border-radius:0px; border:1px solid #00ff44; width:300px; height: 300px; object-fit: cover;">
-            <div class="data">
-                <h3>Adarsh</h3>
-                <div>
-                    <label>Role:</label>
-                    <p>Developer</p>
-                    <label>Info:</label>
-                    <p>Details pending...</p>
-                </div>
-                <p class="notes">Team member profile to be filled out later.</p>
-            </div>
-        </div>
-
-        <!-- Member 2: Aswin -->
-        <div class="character">
-            <img src="assets/aswin.png?v=2"
-                style="border-radius:0px; border:1px solid #00ff44; width:300px; height: 300px; object-fit: cover;">
-            <div class="data">
-                <h3>Aswin</h3>
-                <div>
-                    <label>Role:</label>
-                    <p>Developer</p>
-                    <label>Info:</label>
-                    <p>Details pending...</p>
-                </div>
-                <p class="notes">Team member profile to be filled out later.</p>
-            </div>
-        </div>
-
-        <!-- Member 3: Haris -->
-        <div class="character">
-            <img src="assets/haris.png?v=2"
-                style="border-radius:0px; border:1px solid #00ff44; width:300px; height: 300px; object-fit: cover;">
-            <div class="data">
-                <h3>Haris</h3>
-                <div>
-                    <label>Role:</label>
-                    <p>Developer</p>
-                    <label>Info:</label>
-                    <p>Details pending...</p>
-                </div>
-                <p class="notes">Team member profile to be filled out later.</p>
-            </div>
-        </div>
-
-        <!-- Member 4: Febin -->
-        <div class="character">
-            <img src="assets/febin.png?v=2"
-                style="border-radius:0px; border:1px solid #00ff44; width:300px; height: 300px; object-fit: cover;">
-            <div class="data">
-                <h3>Febin</h3>
-                <div>
-                    <label>Role:</label>
-                    <p>Developer</p>
-                    <label>Info:</label>
-                    <p>Details pending...</p>
-                </div>
-                <p class="notes">Team member profile to be filled out later.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mouse Scroll Indicator -->
-    <div class="mouse">
-        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"
-            preserveAspectRatio="xMidYMid meet">
-            <g transform="translate(0.000000,48.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
-                <path d="M195 471 c-44 -20 -70 -60 -70 -111 0 -42 5 -54 33 -82 37 -39 42
-            -76 12 -103 -20 -18 -20 -17 -20 23 0 31 -4 42 -15 42 -12 0 -15 -20 -15 -120
-            0 -100 3 -120 15 -120 11 0 15 12 15 46 0 31 7 56 22 77 l22 31 6 -24 c5 -21
-            12 -25 40 -25 28 0 35 4 40 25 l6 24 22 -31 c15 -21 22 -46 22 -77 0 -34 4
-            -46 15 -46 13 0 15 20 15 120 0 100 -2 120 -15 120 -11 0 -15 -11 -15 -40 0
-            -41 -7 -49 -28 -28 -23 23 -14 70 21 106 27 28 32 40 32 82 0 42 -5 54 -31 81
-            -33 33 -92 46 -129 30z m59 -283 c-4 -29 -8 -55 -10 -57 -7 -8 -11 4 -18 57
-            -6 48 -5 52 14 52 19 0 20 -4 14 -52z" />
-            </g>
-        </svg>
-    </div>
-
-    <!-- Main Logic -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="js/liquid-transition.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+  <script src="js/site.js"></script>
+  <script>
+    // Prints lean toward the pointer, like a print on a wall you walk past.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.print').forEach(function (p) {
+        var f = p.querySelector('.print__frame');
+        p.addEventListener('pointermove', function (e) {
+          var r = f.getBoundingClientRect();
+          f.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 14 + 'deg');
+          f.style.setProperty('--rx', -((e.clientY - r.top) / r.height - 0.5) * 10 + 'deg');
+        });
+        p.addEventListener('pointerleave', function () { f.style.setProperty('--ry', '0deg'); f.style.setProperty('--rx', '0deg'); });
+      });
+    }
+  </script>
 </body>
-
 </html>
